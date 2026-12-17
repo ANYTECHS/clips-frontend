@@ -12,9 +12,7 @@ Start with the
 You can also browse [open issues](https://github.com/ellaehi20-tech/clips-frontend/issues)
 and look for a clearly scoped bug or documentation improvement.
 
-Before starting, add a short comment that you would like to work on the issue.
-If nobody has claimed it, wait for a maintainer to confirm the approach if the
-change may affect public behavior or application architecture.
+Before starting, leave a brief comment expressing your interest in working on the issue. If it is unclaimed and the proposed change may affect public behavior or application architecture, wait for a maintainer to confirm your approach before proceeding.
 
 ### 2. Fork and clone the repository
 
