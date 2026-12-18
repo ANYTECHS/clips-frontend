@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest --run",
+    "test:unit": "vitest --run --config vitest.unit.config.ts",
+    "test:integration": "vitest --run --config vitest.integration.config.ts",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "validate:translations": "node scripts/validate-translations.mjs",

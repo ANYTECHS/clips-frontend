@@ -1,0 +1,4 @@
+-- Application-level rollback:
+-- 1. Stop writes
+-- 2. Disable application-side token encryption
+-- 3. Restore the verified database snapshot
