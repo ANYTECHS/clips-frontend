@@ -14,12 +14,6 @@
  * `Intl` APIs, so it has no runtime dependencies.
  */
 
-import en from "./locales/en.json";
-import es from "./locales/es.json";
-import fr from "./locales/fr.json";
-import pt from "./locales/pt.json";
-import ar from "./locales/ar.json";
-
 export type LocaleId = "en" | "es" | "fr" | "pt" | "ar";
 
 export const SUPPORTED_LOCALES: LocaleId[] = ["en", "es", "fr", "pt", "ar"];
@@ -34,14 +28,46 @@ export const LOCALE_LABELS: Record<LocaleId, string> = {
   ar: "العربية",
 };
 
-/** All locale dictionaries. Typed loosely so plural nodes (objects) fit. */
+/** Loaded locale dictionaries. Other locales are populated by `loadLocale`. */
 export const translations: Record<LocaleId, Record<string, unknown>> = {
-  en: en as Record<string, unknown>,
-  es: es as Record<string, unknown>,
-  fr: fr as Record<string, unknown>,
-  pt: pt as Record<string, unknown>,
-  ar: ar as Record<string, unknown>,
+  en: {},
+  es: {},
+  fr: {},
+  pt: {},
+  ar: {},
 };
+
+const localeLoaders = {
+  en: () => import("./locales/en.json"),
+  es: () => import("./locales/es.json"),
+  fr: () => import("./locales/fr.json"),
+  pt: () => import("./locales/pt.json"),
+  ar: () => import("./locales/ar.json"),
+} satisfies Record<LocaleId, () => Promise<unknown>>;
+
+const localeLoads = new Map<LocaleId, Promise<void>>();
+
+/** Loads and caches only the requested locale dictionary. */
+export function loadLocale(locale: LocaleId): Promise<void> {
+  const existingLoad = localeLoads.get(locale);
+  if (existingLoad) return existingLoad;
+
+  const load = localeLoaders[locale]()
+    .then((module) => {
+      const dictionary = module.default;
+      if (!dictionary || typeof dictionary !== "object" || Array.isArray(dictionary)) {
+        throw new TypeError(`Invalid translation dictionary for locale "${locale}"`);
+      }
+      translations[locale] = dictionary as Record<string, unknown>;
+    })
+    .catch((error: unknown) => {
+      localeLoads.delete(locale);
+      throw error;
+    });
+
+  localeLoads.set(locale, load);
+  return load;
+}
 
 const PLURAL_CATEGORIES = ["zero", "one", "two", "few", "many", "other"] as const;
 type PluralCategory = (typeof PLURAL_CATEGORIES)[number];

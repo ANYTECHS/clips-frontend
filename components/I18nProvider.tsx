@@ -17,6 +17,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import {
@@ -24,6 +25,7 @@ import {
   SUPPORTED_LOCALES,
   getLocaleDir,
   isLocale,
+  loadLocale,
   normalizeLocale,
   t as translate,
   formatDate as formatDateFn,
@@ -37,7 +39,7 @@ const STORAGE_KEY = "clipcash_locale";
 
 interface I18nContextType {
   locale: LocaleId;
-  setLocale: (locale: LocaleId) => void;
+  setLocale: (locale: LocaleId) => Promise<void>;
   dir: "ltr" | "rtl";
   t: (key: string, params?: TranslateOptions) => string;
   formatDate: (date: Date | string | number, options?: DateTimeFormat) => string;
@@ -72,10 +74,33 @@ function readStoredLocale(): LocaleId {
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<LocaleId>(DEFAULT_LOCALE);
+  const [isReady, setIsReady] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const loadRequest = useRef(0);
 
-  // Hydrate the stored locale on mount (client-only to avoid SSR mismatch).
   useEffect(() => {
-    setLocaleState(readStoredLocale());
+    let active = true;
+    const initialLocale = readStoredLocale();
+    const request = ++loadRequest.current;
+
+    loadLocale(initialLocale)
+      .then(() => {
+        if (!active || request !== loadRequest.current) return;
+        setLocaleState(initialLocale);
+        setIsReady(true);
+        setIsLoading(false);
+      })
+      .catch((error: unknown) => {
+        if (!active || request !== loadRequest.current) return;
+        console.error(`Failed to load translations for locale "${initialLocale}"`, error);
+        setLoadError("Unable to load translations. Please refresh the page to try again.");
+        setIsLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Reflect the active locale on <html lang/dir>.
@@ -86,14 +111,27 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.dir = dir;
   }, [locale]);
 
-  const setLocale = useCallback((next: LocaleId) => {
-    setLocaleState(next);
-    if (typeof window !== "undefined") {
-      try {
-        window.localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        // Ignore persistence failures (e.g. private mode).
+  const setLocale = useCallback(async (next: LocaleId) => {
+    const request = ++loadRequest.current;
+    setIsLoading(true);
+    setLoadError(null);
+    try {
+      await loadLocale(next);
+      if (request !== loadRequest.current) return;
+      setLocaleState(next);
+      if (typeof window !== "undefined") {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, next);
+        } catch {
+          // Ignore persistence failures (e.g. private mode).
+        }
       }
+    } catch (error) {
+      if (request !== loadRequest.current) return;
+      console.error(`Failed to load translations for locale "${next}"`, error);
+      setLoadError("Unable to load translations. Your previous language is still active.");
+    } finally {
+      if (request === loadRequest.current) setIsLoading(false);
     }
   }, []);
 
@@ -118,7 +156,33 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     };
   }, [locale, setLocale]);
 
-  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
+  if (!isReady) {
+    return (
+      <div role={loadError ? "alert" : "status"} aria-live="polite">
+        {loadError ?? "Loading translations…"}
+      </div>
+    );
+  }
+
+  return (
+    <I18nContext.Provider value={value}>
+      {isLoading && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-4 right-4 z-[200] rounded-lg bg-[#06351C] px-4 py-2 text-sm text-[#F4F7EF] shadow-lg"
+        >
+          Loading translations…
+        </div>
+      )}
+      {loadError && (
+        <div role="alert" className="fixed bottom-4 right-4 z-[200] rounded-lg bg-red-950 px-4 py-2 text-sm text-white shadow-lg">
+          {loadError}
+        </div>
+      )}
+      {children}
+    </I18nContext.Provider>
+  );
 }
 
 export { SUPPORTED_LOCALES };

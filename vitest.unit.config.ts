@@ -9,9 +9,8 @@ export default defineConfig({
     },
   },
   test: {
-    name: "unit",
     environment: "node",
-    include: ["**/*.unit.test.ts"],
+    include: ["**/*.unit.test.ts", "**/*.unit.test.tsx"],
     exclude: ["**/node_modules/**", "**/.next/**", "clips-backend/**"],
   },
 });

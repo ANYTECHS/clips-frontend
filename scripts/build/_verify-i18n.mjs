@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const DIR = join(__dirname, "..", "lib", "i18n", "locales");
+const DIR = join(__dirname, "..", "..", "lib", "i18n", "locales");
 const load = (f) => JSON.parse(readFileSync(join(DIR, f), "utf8"));
 const en = load("en.json"), es = load("es.json"), fr = load("fr.json"), pt = load("pt.json"), ar = load("ar.json");
 const translations = { en, es, fr, pt, ar };

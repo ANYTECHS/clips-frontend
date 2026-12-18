@@ -10,7 +10,7 @@
  *
  * Usage:
  *   NEXT_PUBLIC_PII_ENCRYPTION_KEY=<base64|hex-32B> \
- *     node scripts/re-encrypt-pii.mjs <input.json> <output.json>
+ *     node scripts/data-migration/re-encrypt-pii.mjs <input.json> <output.json>
  *
  * input.json format:  { "clp_unlocked_clips": "<raw string value>", ... }
  * output.json format: same keys, values replaced by encrypted blobs.

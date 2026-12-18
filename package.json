@@ -12,7 +12,7 @@
     "test:integration": "vitest --run --config vitest.integration.config.ts",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "validate:translations": "node scripts/validate-translations.mjs",
+    "validate:translations": "node scripts/build/validate-translations.mjs",
     "analyze": "cross-env ANALYZE=true next build"
   },
   "dependencies": {

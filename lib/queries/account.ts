@@ -1,0 +1,3 @@
+export {
+  changePassword,
+} from "./legacy";

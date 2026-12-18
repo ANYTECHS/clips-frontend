@@ -4,7 +4,7 @@
  *
  * Asserts that the app's configured response headers include the required
  * hardening headers. Run against a built/served app:
- *   BASE_URL=https://enclips.ai node scripts/verify-security-headers.mjs
+ *   BASE_URL=https://enclips.ai node scripts/security/verify-security-headers.mjs
  *
  * Also runnable in "config" mode (no server needed) to validate
  * next.config.ts statically.
