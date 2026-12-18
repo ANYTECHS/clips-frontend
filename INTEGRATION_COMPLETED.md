@@ -7,7 +7,7 @@ This project has been fully migrated from a mock-based architecture to a product
 ### 1. **Production-Grade Authentication**
 - **Edge Protection**: Implemented `proxy.ts` (Next.js 16 convention) to secure all private routes (`/dashboard`, `/projects`, `/onboarding`, etc.) at the edge.
 - **Session Management**: Refactored `AuthProvider` to use the backend's HTTP-only cookie system. The session is verified via `GET /users/me` on app load.
-- **OAuth Integration**: The Google Login button in `AuthForm` is now correctly linked to the backend's Google OAuth flow.
+\- **OAuth Integration**: Connected the Google Login button in `AuthForm` to the backend's Google OAuth authentication flow.
 
 ### 2. **Real-Time Data & AI Processing**
 - **SSE Stream**: The processing page now uses a live **Server-Sent Events (SSE)** connection to track AI analysis progress in real-time.
