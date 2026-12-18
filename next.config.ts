@@ -7,6 +7,12 @@ const withBundleAnalyzer = bundleAnalyzer({
 });
 
 const nextConfig: NextConfig = {
+  experimental: {
+    optimizePackageImports: [
+      "lucide-react",
+      "@tanstack/react-query-devtools",
+    ],
+  },
   eslint: {
     ignoreDuringBuilds: true,
   },

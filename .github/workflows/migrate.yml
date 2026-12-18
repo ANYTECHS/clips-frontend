@@ -1,8 +1,25 @@
 name: db-migrate
-on: [push]
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "clips-backend/prisma/**"
+      - ".github/workflows/migrate.yml"
+
 jobs:
-  migrate:
+  migration-guard:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: npx prisma migrate deploy
+      - name: Verify migration rollback files
+        run: node scripts/check-prisma-migration-rollbacks.mjs
+
+  migrate:
+    needs: migration-guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy migrations
+        working-directory: clips-backend
+        run: npx prisma migrate deploy
