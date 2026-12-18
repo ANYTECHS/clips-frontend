@@ -120,7 +120,7 @@ Select file → click "Generate Clips"
 - ✅ Proxy handles ECONNRESET gracefully (returns 503 with friendly message)
 
 ---
-
+ 
 ## What the Backend Still Needs
 
 These items are blocked on backend changes:
