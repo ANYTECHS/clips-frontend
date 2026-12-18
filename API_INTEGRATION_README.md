@@ -8,7 +8,7 @@
 
 ## Overview
 
-This guide walks through replacing every `MockApi` call and hardcoded mock dataset in this Next.js frontend with real calls to the ClipCash backend. The backend uses **HTTP-only JWT cookies** for auth — no `Authorization` header needed. Once the user logs in, the browser sends the cookie automatically on every request.
+This guide explains how to replace all `MockApi` calls and hardcoded mock data in the Next.js frontend with real ClipCash backend API calls. Authentication uses **HTTP-only JWT cookies**, eliminating the need for an `Authorization` header. Once authenticated, the browser automatically includes the cookie in subsequent requests.
 
 The integration touches six areas in order:
 
