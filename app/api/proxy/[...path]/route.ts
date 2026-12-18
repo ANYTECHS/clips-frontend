@@ -1,10 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
 import { createHash } from 'crypto';
 import { logApiRequest, shouldLogBody } from '@/lib/apiLogger';
-import { rejectDisallowedOrigin } from '@/lib/cors';
 import { apiError } from '@/lib/apiResponse';
-import { REQUEST_ID_HEADER, resolveRequestId } from '@/lib/requestId';
+import { REQUEST_ID_HEADER } from '@/lib/requestId';
+import { buildForwardHeaders } from '@/lib/server/proxyUtils';
+import {
+  InvalidCursorError,
+  invalidCursorBody,
+  isPaginatedListPath,
+  normalizeListSearchParams,
+} from '@/app/api/pagination';
 
 // Disable Next.js body parsing — we stream the raw body directly to the backend.
 // Without this, Next.js buffers and size-limits request bodies (bad for uploads/SSE).
@@ -37,11 +42,9 @@ async function computeEtag(
 async function handler(req: NextRequest) {
   // Issue #1391 — correlate this request end-to-end (middleware → proxy →
   // backend → response) with a single request ID.
-  const requestId = resolveRequestId(req.headers);
-
-  // Issue #1370 — reject credentialed requests from non-allowlisted origins.
-  const corsBlock = rejectDisallowedOrigin(req, requestId);
-  if (corsBlock) return corsBlock;
+  const forwarded = await buildForwardHeaders(req);
+  const { requestId, originBlock, headers, cookieHeader } = forwarded;
+  if (originBlock) return originBlock;
 
   const startedAt = Date.now();
   const baseUrl = (process.env.API_URL || 'https://clipcash-api.onrender.com').replace(/\/+$/, '');
@@ -57,7 +60,10 @@ async function handler(req: NextRequest) {
       search = normalized ? `?${normalized}` : '';
     } catch (err) {
       if (err instanceof InvalidCursorError) {
-        return NextResponse.json(invalidCursorBody(err), { status: 400 });
+        return apiError(400, invalidCursorBody(err).message ?? "Invalid cursor.", {
+          code: "INVALID_CURSOR",
+          requestId,
+        });
       }
       throw err;
     }
@@ -66,27 +72,10 @@ async function handler(req: NextRequest) {
   const targetUrl = `${baseUrl}${path}${search}`;
   let bodyText: string | null = null;
 
-  const headers = new Headers(req.headers);
-  headers.delete('host');
-  // Tell the backend not to compress — Node's fetch auto-decompresses,
-  // so forwarding a compressed body causes ERR_CONTENT_DECODING_FAILED
-  headers.delete('accept-encoding');
-  // Remove content-length to let fetch/undici calculate it correctly
-  headers.delete('content-length');
-  // Forward the request ID so backend logs share the same correlation ID.
-  headers.set(REQUEST_ID_HEADER, requestId);
-
-  // Explicitly forward all cookies from the browser to the backend
-  const cookieStore = await cookies();
-  const allCookies = cookieStore.getAll();
-  if (allCookies.length > 0) {
-    const cookieHeader = allCookies.map(c => `${c.name}=${c.value}`).join('; ');
-    headers.set('cookie', cookieHeader);
-  }
 
   // Debug: log if cookies are present for auth-related paths
   if (path.includes('/auths/') || path.includes('/events/') || path.includes('/platforms/')) {
-    const hasCookies = !!headers.get('cookie');
+    const hasCookies = !!cookieHeader;
     console.log(`[proxy] ${req.method} ${path} - forwarded cookies: ${hasCookies}`);
   }
 

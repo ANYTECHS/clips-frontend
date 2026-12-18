@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
-import { cookies } from "next/headers";
-import { REQUEST_ID_HEADER, resolveRequestId } from "@/lib/requestId";
+import { REQUEST_ID_HEADER } from "@/lib/requestId";
+import { buildForwardHeaders } from "@/lib/server/proxyUtils";
 import { reportError } from "@/lib/errorReporting";
 
 // Force dynamic so Next.js never caches this route
@@ -60,7 +60,12 @@ process.on("SIGINT", flushTerminalEvents);
  * cap of ~10s.
  */
 export async function GET(req: NextRequest) {
-  const requestId = resolveRequestId(req.headers);
+  const forwarded = await buildForwardHeaders(req, {
+    Accept: "text/event-stream",
+    "Cache-Control": "no-cache",
+  });
+  const { requestId, originBlock, headers, cookieHeader } = forwarded;
+  if (originBlock) return originBlock;
   const baseUrl = (process.env.API_URL || "https://clipcash-api.onrender.com").replace(/\/+$/, "");
 
   // Strip /api/sse prefix to get the real backend path
@@ -71,9 +76,6 @@ export async function GET(req: NextRequest) {
   console.log(`[sse-proxy] → GET ${targetUrl}`);
 
   // Forward auth cookies and Authorization header
-  const cookieStore = await cookies();
-  const allCookies = cookieStore.getAll();
-  const cookieHeader = allCookies.map((c) => `${c.name}=${c.value}`).join("; ");
   const authHeader = req.headers.get("authorization");
 
   let backendRes: Response;
@@ -81,8 +83,7 @@ export async function GET(req: NextRequest) {
     backendRes = await fetch(targetUrl, {
       method: "GET",
       headers: {
-        Accept: "text/event-stream",
-        "Cache-Control": "no-cache",
+        ...Object.fromEntries(headers.entries()),
         ...(cookieHeader ? { cookie: cookieHeader } : {}),
         ...(authHeader ? { authorization: authHeader } : {}),
         [REQUEST_ID_HEADER]: requestId,

@@ -1,5 +1,7 @@
 "use client";
 
+import { uploadWithProgress } from "./uploadCore";
+
 export interface CloudinaryUploadResult {
   secureUrl: string;
   publicId: string;
@@ -33,21 +35,14 @@ export function uploadToCloudinary(
     formData.append("upload_preset", uploadPreset);
     formData.append("folder", "clipcash_videos");
 
-    const xhr = new XMLHttpRequest();
-    xhr.open("POST", `https://api.cloudinary.com/v1_1/${cloudName}/auto/upload`, true);
-
-    xhr.upload.onprogress = (e) => {
-      if (e.lengthComputable) {
-        onProgress(Math.round((e.loaded / e.total) * 100));
-      } else {
-        onProgress(-1);
-      }
-    };
-
-    xhr.onload = () => {
-      if (xhr.status >= 200 && xhr.status < 300) {
+    void uploadWithProgress({
+      url: `https://api.cloudinary.com/v1_1/${cloudName}/auto/upload`,
+      method: "POST",
+      body: formData,
+      onProgress,
+    }).then((response) => {
         try {
-          const data = JSON.parse(xhr.responseText);
+          const data = JSON.parse(response.responseText);
           resolve({
             secureUrl:        data.secure_url,
             publicId:         data.public_id,
@@ -59,22 +54,6 @@ export function uploadToCloudinary(
         } catch {
           reject(new Error("Failed to parse Cloudinary response."));
         }
-      } else {
-        let msg = "Cloudinary upload failed.";
-        try {
-          const errData = JSON.parse(xhr.responseText);
-          msg = errData?.error?.message ?? msg;
-        } catch {
-          msg = `Cloudinary upload failed with status ${xhr.status}.`;
-        }
-        reject(new Error(msg));
-      }
-    };
-
-    xhr.onerror = () => {
-      reject(new Error("Network error during Cloudinary upload. Please check your connection."));
-    };
-
-    xhr.send(formData);
+    }).catch((error: Error) => reject(error));
   });
 }

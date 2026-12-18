@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { AuthProvider } from "@/components/AuthProvider";
-import QueryProvider from "@/components/QueryProvider";
-import { WalletProvider } from "@/components/WalletProvider";
-import { ToastProvider } from "@/components/shared/ToastProvider";
-import { I18nProvider } from "@/components/I18nProvider";
-import KeyboardShortcutsHelp from "@/components/shared/KeyboardShortcutsHelp";
+import { Providers } from "@/components/providers/Providers";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://enclips.ai"),
@@ -52,7 +47,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang={arabicLocale.locale} dir={arabicLocale.direction} suppressHydrationWarning>
+    <html lang="en" dir="ltr" suppressHydrationWarning>
       <body className="font-sans antialiased" suppressHydrationWarning>
         <a
           href="#main-content"
@@ -61,19 +56,11 @@ export default function RootLayout({
           Skip to content
         </a>
         <div className="radial-bg" />
-        <QueryProvider>
-          <I18nProvider>
-            <WalletProvider>
-              <AuthProvider>
-                <ToastProvider>
-                  <div id="main-content" tabIndex={-1} className="outline-none">
-                    {children}
-                  </div>
-                </ToastProvider>
-              </AuthProvider>
-            </WalletProvider>
-          </I18nProvider>
-        </QueryProvider>
+        <Providers>
+          <div id="main-content" tabIndex={-1} className="outline-none">
+            {children}
+          </div>
+        </Providers>
       </body>
     </html>
   );
