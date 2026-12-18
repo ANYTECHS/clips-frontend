@@ -10,11 +10,41 @@ export type Theme = "dark" | "light";
 
 const STORAGE_KEY = "clipcash_theme";
 
+let cachedTheme: Theme | undefined;
+let storageListenerInstalled = false;
+
+function isTheme(value: string | null): value is Theme {
+  return value === "light" || value === "dark";
+}
+
+function notifyThemeChanged(): void {
+  window.dispatchEvent(new Event("clipcash_theme_changed"));
+}
+
+function installStorageListener(): void {
+  if (typeof window === "undefined" || storageListenerInstalled) return;
+
+  window.addEventListener("storage", (event) => {
+    if (event.key !== STORAGE_KEY && event.key !== null) return;
+    cachedTheme = isTheme(event.newValue) ? event.newValue : undefined;
+    applyTheme(getTheme());
+    notifyThemeChanged();
+  });
+  storageListenerInstalled = true;
+}
+
 export function getTheme(): Theme {
   if (typeof window === "undefined") return "dark";
-  const stored = localStorage.getItem(STORAGE_KEY);
-  if (stored === "light" || stored === "dark") return stored;
-  return window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  installStorageListener();
+  if (cachedTheme) return cachedTheme;
+
+  const stored = window.localStorage.getItem(STORAGE_KEY);
+  cachedTheme = isTheme(stored)
+    ? stored
+    : window.matchMedia?.("(prefers-color-scheme: light)").matches
+      ? "light"
+      : "dark";
+  return cachedTheme;
 }
 
 export function applyTheme(theme: Theme): void {
@@ -24,11 +54,13 @@ export function applyTheme(theme: Theme): void {
 }
 
 export function setTheme(theme: Theme): void {
+  installStorageListener();
+  cachedTheme = theme;
   try {
-    localStorage.setItem(STORAGE_KEY, theme);
+    window.localStorage.setItem(STORAGE_KEY, theme);
   } catch {}
   applyTheme(theme);
-  window.dispatchEvent(new Event("clipcash_theme_changed"));
+  notifyThemeChanged();
 }
 
 /** Initialise from storage/system preference — call once on mount. */
