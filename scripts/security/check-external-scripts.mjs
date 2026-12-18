@@ -10,7 +10,7 @@
  * self-hosted or bundled by Next.js), so this check passes trivially today
  * and guards against regressions.
  *
- * Usage: node scripts/check-external-scripts.mjs   (exit 1 on violations)
+ * Usage: node scripts/security/check-external-scripts.mjs (exit 1 on violations)
  */
 
 import { readdirSync, readFileSync, statSync } from "node:fs";

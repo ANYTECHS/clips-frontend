@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const LOCALES_DIR = join(__dirname, "..", "lib", "i18n", "locales");
+const LOCALES_DIR = join(__dirname, "..", "..", "lib", "i18n", "locales");
 
 const PLURAL_CATEGORIES = new Set([
   "zero",

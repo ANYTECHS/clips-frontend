@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "lib/theme.ts",
+    "lib/i18n/index.ts",
+    "components/I18nProvider.tsx",
+    "tests/i18n/plural.test.ts",
+    "tests/theme/theme.test.ts"
+  ]
+}

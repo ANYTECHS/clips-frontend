@@ -26,4 +26,4 @@ jobs:
       - name: External script SRI check
         # Issue #1372 — fail if any external <script src="https://…"> lacks
         # integrity + crossorigin attributes.
-        run: node scripts/check-external-scripts.mjs
+        run: node scripts/security/check-external-scripts.mjs
