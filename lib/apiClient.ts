@@ -17,7 +17,7 @@ const API_BASE_URL = getApiBaseUrl();
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  withCredentials: typeof window !== 'undefined', // Only on client side
+  withCredentials: typeof window !== 'undefined', 
   headers: {
     'Content-Type': 'application/json',
   },
