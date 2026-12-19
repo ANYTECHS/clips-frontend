@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { REQUEST_ID_HEADER, resolveRequestId, withRequestId } from '@/lib/requestId';
+import { REQUEST_ID_HEADER } from '@/lib/requestHeaders';
+import { resolveRequestId, withRequestId } from '@/lib/server/requestId';
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;

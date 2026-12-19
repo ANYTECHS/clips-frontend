@@ -1,5 +1,5 @@
 // Issue #1370 — CORS allowlist tests.
-import { isOriginAllowed, getAllowedOrigins } from "./cors";
+import { isOriginAllowed, getAllowedOrigins } from "./server/cors";
 
 describe("CORS origin allowlist", () => {
   const ORIGINAL = process.env.ALLOWED_ORIGINS;

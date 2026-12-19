@@ -1,17 +1,16 @@
 // Issue #1390 — every API route returns errors as `{ error, message, code? }`
-// built with the shared helper in lib/apiResponse.ts.
+// built with the shared helper in lib/server/apiResponse.ts.
 import { readdirSync, readFileSync, statSync } from "fs";
 import { join, relative } from "path";
 import { describe, it, expect } from "vitest";
 import {
   apiError,
   apiJson,
-  getApiErrorMessage,
-  isApiErrorBody,
   statusLabel,
-} from "../../lib/apiResponse";
-import { rejectDisallowedOrigin } from "../../lib/cors";
-import { REQUEST_ID_HEADER } from "../../lib/requestId";
+} from "../../lib/server/apiResponse";
+import { getApiErrorMessage, isApiErrorBody } from "../../lib/apiError";
+import { rejectDisallowedOrigin } from "../../lib/server/cors";
+import { REQUEST_ID_HEADER } from "../../lib/requestHeaders";
 
 const ROOT = join(__dirname, "..", "..");
 const API_DIR = join(ROOT, "app", "api");
@@ -106,7 +105,7 @@ describe("API routes use the shared helper", () => {
 
   for (const file of routeFiles) {
     const name = relative(ROOT, file);
-    it(`${name} builds JSON responses with lib/apiResponse`, () => {
+    it(`${name} builds JSON responses with lib/server/apiResponse`, () => {
       const source = readFileSync(file, "utf8");
       for (const [pattern, label] of FORBIDDEN) {
         expect(pattern.test(source), `${name} uses ${label}; use apiJson()/apiError()`).toBe(false);

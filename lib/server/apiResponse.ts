@@ -10,12 +10,14 @@
 // `NextResponse.json({ error })` / plain strings). tests/api/error-envelope
 // enforces this.
 //
+import "server-only";
+
 // Issue #1391 — every response built here carries the `x-request-id` header
 // when a request ID is supplied, and 5xx errors are reported to Sentry tagged
 // with that ID.
 
-import { reportError } from "./errorReporting";
-import { REQUEST_ID_HEADER } from "./requestId";
+import { reportError } from "../errorReporting";
+import { REQUEST_ID_HEADER } from "../requestHeaders";
 
 export interface ApiErrorBody {
   error: string;
@@ -93,22 +95,3 @@ export function apiError(
   });
 }
 
-/** Runtime check for the standard error envelope. */
-export function isApiErrorBody(value: unknown): value is ApiErrorBody {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  const v = value as Record<string, unknown>;
-  if (typeof v.error !== "string" || v.error.length === 0) return false;
-  if (typeof v.message !== "string" || v.message.length === 0) return false;
-  if ("code" in v && v.code !== undefined && typeof v.code !== "string") return false;
-  return true;
-}
-
-/** Client helper: best human-readable message from an API error body. */
-export function getApiErrorMessage(body: unknown, fallback: string): string {
-  if (body && typeof body === "object") {
-    const v = body as Record<string, unknown>;
-    if (typeof v.message === "string" && v.message) return v.message;
-    if (typeof v.error === "string" && v.error) return v.error;
-  }
-  return fallback;
-}

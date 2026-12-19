@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { REQUEST_ID_HEADER } from "@/lib/requestId";
+import { REQUEST_ID_HEADER } from "@/lib/requestHeaders";
 import { buildForwardHeaders } from "@/lib/server/proxyUtils";
 import { reportError } from "@/lib/errorReporting";
 

@@ -147,3 +147,10 @@ progress.
   requires otherwise.
 - Never expose `API_URL` or backend credentials through `NEXT_PUBLIC_*`.
 - Update related documentation when behavior or setup changes.
+
+## Component barrel exports
+
+Sub-directories with ≥3 components must have an `index.ts` barrel. Barrels
+must export only direct component files in that directory and must not re-export
+nested subdirectories or create recursive barrel chains. Prefer named exports
+and keep server-only modules outside component barrels.

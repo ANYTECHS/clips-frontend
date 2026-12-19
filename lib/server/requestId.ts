@@ -5,10 +5,9 @@
 // the response. Route handlers resolve the same ID with `resolveRequestId` so
 // error envelopes, logs and Sentry events can all be correlated.
 //
-// Framework-agnostic (Web `Headers` / `Response` + `crypto.randomUUID`), so it
-// runs in the Edge middleware runtime, Node route handlers and the browser.
+import "server-only";
 
-export const REQUEST_ID_HEADER = "x-request-id";
+import { REQUEST_ID_HEADER } from "../requestHeaders";
 
 // Accept upstream IDs (load balancers, the backend, retries) only when they
 // look like an opaque token — never reflect arbitrary header content.
