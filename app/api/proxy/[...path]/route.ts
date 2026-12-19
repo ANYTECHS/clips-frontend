@@ -11,15 +11,9 @@ import {
   normalizeListSearchParams,
 } from '@/app/api/pagination';
 
-// Disable Next.js body parsing — we stream the raw body directly to the backend.
-// Without this, Next.js buffers and size-limits request bodies (bad for uploads/SSE).
+
 export const dynamic = 'force-dynamic';
 
-// Issue #1394 / #1603 — ETag support: forward the backend's ETag when it
-// provides one. Only if the backend omits it AND the response is below the
-// configurable size threshold do we compute one ourselves, so large bodies
-// are never buffered twice. Honour If-None-Match with 304 Not Modified.
-const ETAG_MAX_BYTES = Number(process.env.ETAG_MAX_BYTES) || 64 * 1024;
 
 async function computeEtag(
   req: NextRequest,
@@ -31,7 +25,7 @@ async function computeEtag(
   if (method !== 'GET' && method !== 'HEAD') return undefined;
   if (backendRes.status !== 200) return undefined;
   const contentType = responseHeaders.get('content-type') || '';
-  // SSE streams and binary payloads are not cacheable here.
+  
   if (contentType.includes('text/event-stream')) return undefined;
   if (!contentType.includes('json') && !contentType.includes('text/')) return undefined;
 
@@ -52,8 +46,7 @@ async function computeEtag(
 }
 
 async function handler(req: NextRequest) {
-  // Issue #1391 — correlate this request end-to-end (middleware → proxy →
-  // backend → response) with a single request ID.
+  
   const forwarded = await buildForwardHeaders(req);
   const { requestId, originBlock, headers, cookieHeader } = forwarded;
   if (originBlock) return originBlock;
@@ -64,8 +57,7 @@ async function handler(req: NextRequest) {
   const path = req.nextUrl.pathname.replace(/^\/api\/proxy/, '');
   let search = req.nextUrl.search;
 
-  // Issue #1248 — list endpoints share one pagination contract: validate the
-  // opaque cursor (400 on garbage) and apply the default / max `limit`.
+  
   if (req.method === 'GET' && isPaginatedListPath(path)) {
     try {
       const normalized = normalizeListSearchParams(req.nextUrl.searchParams).toString();

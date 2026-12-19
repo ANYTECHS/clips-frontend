@@ -6,10 +6,10 @@ import { REQUEST_ID_HEADER } from './requestId';
 
 const getApiBaseUrl = () => {
   if (typeof window === 'undefined') {
-    // Server side: call backend directly
+    
     return process.env.API_URL || 'https://clipcash-api.onrender.com';
   }
-  // Client side: always use the proxy route to avoid CORS errors
+  
   return '/api/proxy';
 };
 
