@@ -1,10 +1,4 @@
-// Structured API request logging for the proxy routes (issue #1398).
-//
-// By default every proxied request is logged with its method, path, status
-// and duration. Authorization, cookies and bodies are redacted — the log
-// always shows `authorization=<redacted>` and `cookies=<redacted>`, and
-// `body=<redacted>` unless a route has opted in to body logging via the
-// API_LOG_BODY_PATHS env var (comma-separated route prefixes).
+
 
 const REDACTED = "<redacted>";
 
