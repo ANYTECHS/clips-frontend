@@ -16,7 +16,7 @@ export default function Logo({ variant = "full", className = "", size = 32 }: Lo
         style={{ width: size, height: size }}
       >
         <Image
-          src="/logo.jpeg"
+          src="/logo.webp"
           alt="enclips logo"
           width={size}
           height={size}
@@ -37,7 +37,7 @@ export default function Logo({ variant = "full", className = "", size = 32 }: Lo
         style={{ width: size, height: size }}
       >
         <Image
-          src="/logo.jpeg"
+          src="/logo.webp"
           alt="enclips logo"
           width={size}
           height={size}

@@ -4,19 +4,17 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { 
-  LayoutDashboard, 
-  Video, 
-  Share2, 
-  Settings, 
-  X,
-  LogOut,
-  Sparkles,
-  Cpu as CpuAi,
-  BarChart3,
-  Wallet,
-  Coins,
-} from "lucide-react";
+import LayoutDashboard from "lucide-react/dist/esm/icons/layout-dashboard";
+import Video from "lucide-react/dist/esm/icons/video";
+import Share2 from "lucide-react/dist/esm/icons/share-2";
+import Settings from "lucide-react/dist/esm/icons/settings";
+import X from "lucide-react/dist/esm/icons/x";
+import LogOut from "lucide-react/dist/esm/icons/log-out";
+import Sparkles from "lucide-react/dist/esm/icons/sparkles";
+import CpuAi from "lucide-react/dist/esm/icons/cpu";
+import BarChart3 from "lucide-react/dist/esm/icons/bar-chart-3";
+import Wallet from "lucide-react/dist/esm/icons/wallet";
+import Coins from "lucide-react/dist/esm/icons/coins";
 import { useAuth } from "@/components/AuthProvider";
 import Logo from "@/components/shared/Logo";
 import UserAvatar from "@/components/shared/UserAvatar";

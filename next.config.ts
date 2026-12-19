@@ -48,6 +48,11 @@ const nextConfig: NextConfig = {
         hostname: "*.googleusercontent.com",
       },
       {
+        // Dynamic QR codes for the Ready-to-Post modal
+        protocol: "https",
+        hostname: "api.qrserver.com",
+      },
+      {
         // Backend Render host
         protocol: "https",
         hostname: "clipcash-api.onrender.com",

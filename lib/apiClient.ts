@@ -9,7 +9,7 @@ const getApiBaseUrl = () => {
     
     return process.env.API_URL || 'https://clipcash-api.onrender.com';
   }
- 
+  
   return '/api/proxy';
 };
 

@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
-import { LucideIcon, TrendingUp, TrendingDown } from "lucide-react";
+import type { LucideIcon } from "lucide-react/dist/lucide-react";
+import TrendingUp from "lucide-react/dist/esm/icons/trending-up";
+import TrendingDown from "lucide-react/dist/esm/icons/trending-down";
 
 interface StatCardProps {
   label: string;

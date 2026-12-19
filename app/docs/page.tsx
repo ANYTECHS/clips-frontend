@@ -3,21 +3,19 @@
 import React from "react";
 import Link from "next/link";
 import LandingLayout from "@/components/shared/LandingLayout";
-import {
-  Upload,
-  Cpu,
-  Flame,
-  Type,
-  Share2,
-  Bot,
-  Wallet,
-  CheckCircle2,
-  ArrowRight,
-  BookOpen,
-  HelpCircle,
-  Layers,
-  Zap,
-} from "lucide-react";
+import Upload from "lucide-react/dist/esm/icons/upload";
+import Cpu from "lucide-react/dist/esm/icons/cpu";
+import Flame from "lucide-react/dist/esm/icons/flame";
+import Type from "lucide-react/dist/esm/icons/type";
+import Share2 from "lucide-react/dist/esm/icons/share-2";
+import Bot from "lucide-react/dist/esm/icons/bot";
+import Wallet from "lucide-react/dist/esm/icons/wallet";
+import CheckCircle2 from "lucide-react/dist/esm/icons/check-circle-2";
+import ArrowRight from "lucide-react/dist/esm/icons/arrow-right";
+import BookOpen from "lucide-react/dist/esm/icons/book-open";
+import HelpCircle from "lucide-react/dist/esm/icons/help-circle";
+import Layers from "lucide-react/dist/esm/icons/layers";
+import Zap from "lucide-react/dist/esm/icons/zap";
 
 export default function DocsPage() {
   const steps = [

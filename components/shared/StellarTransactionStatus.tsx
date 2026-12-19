@@ -1,6 +1,9 @@
 "use client";
 
-import { AlertCircle, CheckCircle2, ExternalLink, Loader2 } from "lucide-react";
+import AlertCircle from "lucide-react/dist/esm/icons/alert-circle";
+import CheckCircle2 from "lucide-react/dist/esm/icons/check-circle-2";
+import ExternalLink from "lucide-react/dist/esm/icons/external-link";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
 import { getTransactionExplorerUrl } from "@/lib/wallet";
 
 type TransactionStatus = "pending" | "confirmed" | "failed";

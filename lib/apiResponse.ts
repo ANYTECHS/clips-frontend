@@ -1,6 +1,4 @@
-// Issue #1390 — shared API response helper.
-//
-// Every Next.js API route (app/api/**) answers errors with the same envelope:
+
 //
 //   { "error": "Bad Request", "message": "Missing url parameter.", "code": "MISSING_URL" }
 //

@@ -3,10 +3,13 @@
 import React, { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import {
-  Bot, Sparkles, Loader2,
-  Zap, CreditCard, Crown, X,
-} from "lucide-react";
+import Bot from "lucide-react/dist/esm/icons/bot";
+import Sparkles from "lucide-react/dist/esm/icons/sparkles";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import Zap from "lucide-react/dist/esm/icons/zap";
+import CreditCard from "lucide-react/dist/esm/icons/credit-card";
+import Crown from "lucide-react/dist/esm/icons/crown";
+import X from "lucide-react/dist/esm/icons/x";
 import {
   getAgents,
   getMySubscription,
@@ -16,8 +19,8 @@ import {
 } from "@/lib/queries";
 import { useWallet } from "@/components/WalletProvider";
 import { useAuth } from "@/components/AuthProvider";
-import { markFreeJobAsClaimed, useFreeJobClaimed } from "@/lib/freeJobStore";
-import { loadActiveJob, clearActiveJob } from "@/lib/processingStore";
+import { markFreeJobAsClaimed, useFreeJobClaimed } from "@/lib/jobStore";
+import { loadActiveJob, clearActiveJob } from "@/lib/jobStore";
 import AgentCard from "./AgentCard";
 import HireAgentModal from "./HireAgentModal";
 import Button from "@/components/shared/Button";

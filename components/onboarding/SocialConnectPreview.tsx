@@ -1,5 +1,5 @@
 import React from "react";
-import { Link2 } from "lucide-react";
+import Link2 from "lucide-react/dist/esm/icons/link-2";
 
 export default function SocialConnectPreview() {
   return (

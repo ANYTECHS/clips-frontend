@@ -3,7 +3,7 @@
 import React, { Suspense } from "react";
 import DashboardLayout from "@/components/shared/DashboardLayout";
 import AgentMarketplaceContent from "@/components/agent-marketplace/AgentMarketplaceContent";
-import { Loader2 } from "lucide-react";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
 
 export default function AgentMarketplacePage() {
   return (

@@ -1,7 +1,10 @@
 "use client";
 
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { ArrowDownLeft, ChevronDown, Loader2, Wallet } from "lucide-react";
+import ArrowDownLeft from "lucide-react/dist/esm/icons/arrow-down-left";
+import ChevronDown from "lucide-react/dist/esm/icons/chevron-down";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import Wallet from "lucide-react/dist/esm/icons/wallet";
 import DashboardLayout from "@/components/shared/DashboardLayout";
 import WalletButton from "@/components/shared/WalletButton";
 import { useWallet } from "@/components/WalletProvider";
