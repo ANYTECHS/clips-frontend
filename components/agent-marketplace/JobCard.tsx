@@ -1,10 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  CheckCircle2, Clock, Loader2, AlertCircle,
-  ChevronDown, ChevronUp, ExternalLink, Film,
-} from "lucide-react";
+import CheckCircle2 from "lucide-react/dist/esm/icons/check-circle-2";
+import Clock from "lucide-react/dist/esm/icons/clock";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import AlertCircle from "lucide-react/dist/esm/icons/alert-circle";
+import ChevronDown from "lucide-react/dist/esm/icons/chevron-down";
+import ChevronUp from "lucide-react/dist/esm/icons/chevron-up";
+import ExternalLink from "lucide-react/dist/esm/icons/external-link";
+import Film from "lucide-react/dist/esm/icons/film";
 import type { AgentJob } from "@/lib/queries";
 
 interface JobCardProps {

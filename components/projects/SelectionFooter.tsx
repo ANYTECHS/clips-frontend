@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { Trash2, MoveRight, Loader2, CheckCircle2, AlertCircle, X, ChevronDown } from "lucide-react";
+import Trash2 from "lucide-react/dist/esm/icons/trash-2";
+import MoveRight from "lucide-react/dist/esm/icons/move-right";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import CheckCircle2 from "lucide-react/dist/esm/icons/check-circle-2";
+import AlertCircle from "lucide-react/dist/esm/icons/alert-circle";
+import X from "lucide-react/dist/esm/icons/x";
+import ChevronDown from "lucide-react/dist/esm/icons/chevron-down";
 import ConfirmModal from "@/components/shared/ConfirmModal";
 
 interface SelectionFooterProps {

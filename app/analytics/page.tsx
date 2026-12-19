@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Wallet } from "lucide-react";
+import Wallet from "lucide-react/dist/esm/icons/wallet";
 import { useQuery } from "@tanstack/react-query";
 import DashboardLayout from "@/components/shared/DashboardLayout";
 import { AnalyticsPageSkeleton, ChartSkeleton } from "@/components/shared/SkeletonPresets";

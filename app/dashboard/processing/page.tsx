@@ -8,9 +8,14 @@ import ProcessingHeader from "@/components/dashboard/ProcessingHeader";
 import DashboardLayout from "@/components/shared/DashboardLayout";
 import { getProjectsData } from "@/lib/queries";
 import apiClient from "@/lib/apiClient";
-import { loadActiveJob, saveActiveJob, clearActiveJob } from "@/lib/processingStore";
-import { markFreeJobAsClaimed } from "@/lib/freeJobStore";
-import { Sparkles, Clock, RefreshCw, Zap, CheckCircle2, AlertCircle } from "lucide-react";
+import { loadActiveJob, saveActiveJob, clearActiveJob } from "@/lib/jobStore";
+import { markFreeJobAsClaimed } from "@/lib/jobStore";
+import Sparkles from "lucide-react/dist/esm/icons/sparkles";
+import Clock from "lucide-react/dist/esm/icons/clock";
+import RefreshCw from "lucide-react/dist/esm/icons/refresh-cw";
+import Zap from "lucide-react/dist/esm/icons/zap";
+import CheckCircle2 from "lucide-react/dist/esm/icons/check-circle-2";
+import AlertCircle from "lucide-react/dist/esm/icons/alert-circle";
 import Button from "@/components/shared/Button";
 
 // ─── Strategy ─────────────────────────────────────────────────────────────────

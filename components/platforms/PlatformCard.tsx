@@ -1,7 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { LucideIcon, CheckCircle2, Settings, Loader2, Unlink } from "lucide-react";
+import type { LucideIcon } from "lucide-react/dist/lucide-react";
+import CheckCircle2 from "lucide-react/dist/esm/icons/check-circle-2";
+import Settings from "lucide-react/dist/esm/icons/settings";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import Unlink from "lucide-react/dist/esm/icons/unlink";
 import apiClient from "@/lib/apiClient";
 import ConfirmModal from "@/components/shared/ConfirmModal";
 

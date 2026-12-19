@@ -2,7 +2,10 @@
 
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Wallet, TrendingUp, ArrowUpRight, Loader2 } from "lucide-react";
+import Wallet from "lucide-react/dist/esm/icons/wallet";
+import TrendingUp from "lucide-react/dist/esm/icons/trending-up";
+import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
 import { getEarningsData } from "@/lib/queries";
 import { useI18n } from "@/components/I18nProvider";
 

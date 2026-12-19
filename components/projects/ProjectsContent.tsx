@@ -8,7 +8,7 @@ import DashboardLayout from "@/components/shared/DashboardLayout";
 import ClipGrid from "@/components/projects/ClipGrid";
 import Pagination from "@/components/shared/Pagination";
 import SelectionFooter from "@/components/projects/SelectionFooter";
-import { markFreeJobAsClaimed } from "@/lib/freeJobStore";
+import { markFreeJobAsClaimed } from "@/lib/jobStore";
 import { useAuth } from "@/components/AuthProvider";
 import { useWallet } from "@/components/WalletProvider";
 

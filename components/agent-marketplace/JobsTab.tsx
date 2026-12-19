@@ -2,7 +2,9 @@
 
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Loader2, BriefcaseBusiness, RefreshCw } from "lucide-react";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import BriefcaseBusiness from "lucide-react/dist/esm/icons/briefcase-business";
+import RefreshCw from "lucide-react/dist/esm/icons/refresh-cw";
 import { getAgentJobs, type AgentJob } from "@/lib/queries";
 import JobCard from "./JobCard";
 

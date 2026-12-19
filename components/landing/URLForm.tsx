@@ -1,11 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { Loader2, Link2, AlertCircle, Play } from "lucide-react";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import Link2 from "lucide-react/dist/esm/icons/link-2";
+import AlertCircle from "lucide-react/dist/esm/icons/alert-circle";
+import Play from "lucide-react/dist/esm/icons/play";
 import { useRouter } from "next/navigation";
 import apiClient from "@/lib/apiClient";
-import { saveActiveJob } from "@/lib/processingStore";
-import { markFreeJobAsClaimed } from "@/lib/freeJobStore";
+import { saveActiveJob } from "@/lib/jobStore";
+import { markFreeJobAsClaimed } from "@/lib/jobStore";
 import { useYouTubeImport, isYouTubeUrl } from "@/lib/useYouTubeImport";
 import Button from "@/components/shared/Button";
 import FieldError, { fieldErrorProps } from "@/components/shared/FieldError";

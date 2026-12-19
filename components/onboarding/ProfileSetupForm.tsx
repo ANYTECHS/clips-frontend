@@ -1,5 +1,8 @@
 import React from "react";
-import { User as UserIcon, Loader2, ArrowRight, Sparkles } from "lucide-react";
+import UserIcon from "lucide-react/dist/esm/icons/user";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import ArrowRight from "lucide-react/dist/esm/icons/arrow-right";
+import Sparkles from "lucide-react/dist/esm/icons/sparkles";
 import Button from "@/components/shared/Button";
 
 interface ProfileSetupFormProps {

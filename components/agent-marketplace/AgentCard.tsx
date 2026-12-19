@@ -1,7 +1,10 @@
 "use client";
 
 import React from "react";
-import { Bot, Zap, Wallet, ExternalLink } from "lucide-react";
+import Bot from "lucide-react/dist/esm/icons/bot";
+import Zap from "lucide-react/dist/esm/icons/zap";
+import Wallet from "lucide-react/dist/esm/icons/wallet";
+import ExternalLink from "lucide-react/dist/esm/icons/external-link";
 import type { Agent } from "@/lib/queries";
 import Button from "@/components/shared/Button";
 

@@ -3,7 +3,11 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Video, Wallet, Coins, Settings } from "lucide-react";
+import LayoutDashboard from "lucide-react/dist/esm/icons/layout-dashboard";
+import Video from "lucide-react/dist/esm/icons/video";
+import Wallet from "lucide-react/dist/esm/icons/wallet";
+import Coins from "lucide-react/dist/esm/icons/coins";
+import Settings from "lucide-react/dist/esm/icons/settings";
 
 /** Issue #1241 — the five most-used dashboard routes. */
 const bottomNavItems = [

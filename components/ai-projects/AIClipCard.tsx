@@ -2,7 +2,16 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import { Play, Pause, X, Volume2, VolumeX, Download, Lock, Unlock, Sparkles, Loader2 } from "lucide-react";
+import Play from "lucide-react/dist/esm/icons/play";
+import Pause from "lucide-react/dist/esm/icons/pause";
+import X from "lucide-react/dist/esm/icons/x";
+import Volume2 from "lucide-react/dist/esm/icons/volume-2";
+import VolumeX from "lucide-react/dist/esm/icons/volume-x";
+import Download from "lucide-react/dist/esm/icons/download";
+import Lock from "lucide-react/dist/esm/icons/lock";
+import Unlock from "lucide-react/dist/esm/icons/unlock";
+import Sparkles from "lucide-react/dist/esm/icons/sparkles";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
 import TipModal from "./TipModal";
 import { useWallet } from "@/components/WalletProvider";
 import { isUnlockedAsync } from "@/lib/tipUnlockStore";

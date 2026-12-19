@@ -2,16 +2,14 @@
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { createPortal } from "react-dom";
-import {
-  Mail,
-  CheckCircle2,
-  AlertCircle,
-  Loader2,
-  RefreshCw,
-  X,
-  ArrowRight,
-  Edit3,
-} from "lucide-react";
+import Mail from "lucide-react/dist/esm/icons/mail";
+import CheckCircle2 from "lucide-react/dist/esm/icons/check-circle-2";
+import AlertCircle from "lucide-react/dist/esm/icons/alert-circle";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import RefreshCw from "lucide-react/dist/esm/icons/refresh-cw";
+import X from "lucide-react/dist/esm/icons/x";
+import ArrowRight from "lucide-react/dist/esm/icons/arrow-right";
+import Edit3 from "lucide-react/dist/esm/icons/edit-3";
 import apiClient from "@/lib/apiClient";
 import { useAuth } from "@/components/AuthProvider";
 import { useRouter } from "next/navigation";

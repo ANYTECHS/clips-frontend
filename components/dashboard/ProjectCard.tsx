@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Video } from "lucide-react";
+import Video from "lucide-react/dist/esm/icons/video";
 
 interface ProjectCardProps {
   id?: string | number;

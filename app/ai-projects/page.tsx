@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import apiClient from "@/lib/apiClient";
 import DashboardLayout from "@/components/shared/DashboardLayout";
 import AIProjectsContent from "@/components/ai-projects/AIProjectsContent";
-import { Loader2 } from "lucide-react";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
 
 // AI-powered platform suggestion based on clip characteristics
 function suggestPlatform(clip: any): string {

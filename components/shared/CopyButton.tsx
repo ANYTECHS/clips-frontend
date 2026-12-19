@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Check, Copy } from "lucide-react";
+import Check from "lucide-react/dist/esm/icons/check";
+import Copy from "lucide-react/dist/esm/icons/copy";
 import { useToast } from "@/components/shared/ToastProvider";
 import { useCopyToClipboard } from "@/lib/hooks/useCopyToClipboard";
 

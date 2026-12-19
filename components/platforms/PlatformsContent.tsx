@@ -15,15 +15,13 @@ import {
   YoutubeIcon, 
   TwitterIcon,
 } from "@/components/shared/Icons";
-import { 
-  Share2, 
-  Wallet, 
-  Loader2, 
-  CheckCircle2, 
-  AlertCircle, 
-  X,
-  Sparkles,
-} from "lucide-react";
+import Share2 from "lucide-react/dist/esm/icons/share-2";
+import Wallet from "lucide-react/dist/esm/icons/wallet";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import CheckCircle2 from "lucide-react/dist/esm/icons/check-circle-2";
+import AlertCircle from "lucide-react/dist/esm/icons/alert-circle";
+import X from "lucide-react/dist/esm/icons/x";
+import Sparkles from "lucide-react/dist/esm/icons/sparkles";
 import { useWallet } from "@/components/WalletProvider";
 import WalletButton from "@/components/shared/WalletButton";
 import NetworkToggle from "@/components/shared/NetworkToggle";

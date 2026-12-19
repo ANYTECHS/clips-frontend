@@ -2,7 +2,12 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import DashboardLayout from "@/components/shared/DashboardLayout";
-import { Settings, Lock, Trash2, Loader2, Camera, Upload } from "lucide-react";
+import Settings from "lucide-react/dist/esm/icons/settings";
+import Lock from "lucide-react/dist/esm/icons/lock";
+import Trash2 from "lucide-react/dist/esm/icons/trash-2";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import Camera from "lucide-react/dist/esm/icons/camera";
+import Upload from "lucide-react/dist/esm/icons/upload";
 import apiClient from "@/lib/apiClient";
 import { useAuth } from "@/components/AuthProvider";
 import { useToast } from "@/components/shared/ToastProvider";

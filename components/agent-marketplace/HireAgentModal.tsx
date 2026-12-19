@@ -2,12 +2,19 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import {
-  X, Bot, Link2, Loader2,
-  Wallet, CreditCard, Zap,
-  Upload, Film, Check, Sparkles, Gift,
-  AlertCircle,
-} from "lucide-react";
+import X from "lucide-react/dist/esm/icons/x";
+import Bot from "lucide-react/dist/esm/icons/bot";
+import Link2 from "lucide-react/dist/esm/icons/link-2";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import Wallet from "lucide-react/dist/esm/icons/wallet";
+import CreditCard from "lucide-react/dist/esm/icons/credit-card";
+import Zap from "lucide-react/dist/esm/icons/zap";
+import Upload from "lucide-react/dist/esm/icons/upload";
+import Film from "lucide-react/dist/esm/icons/film";
+import Check from "lucide-react/dist/esm/icons/check";
+import Sparkles from "lucide-react/dist/esm/icons/sparkles";
+import Gift from "lucide-react/dist/esm/icons/gift";
+import AlertCircle from "lucide-react/dist/esm/icons/alert-circle";
 import { useWallet } from "@/components/WalletProvider";
 import { useAuth } from "@/components/AuthProvider";
 import WalletButton from "@/components/shared/WalletButton";
@@ -26,10 +33,10 @@ import {
   getMySubscription, checkUserHasEverClipped,
   type Agent, type AgentJob, type StellarSubscription,
 } from "@/lib/queries";
-import { markFreeJobAsClaimed, useFreeJobClaimed } from "@/lib/freeJobStore";
+import { markFreeJobAsClaimed, useFreeJobClaimed } from "@/lib/jobStore";
 import apiClient from "@/lib/apiClient";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { saveActiveJob } from "@/lib/processingStore";
+import { saveActiveJob } from "@/lib/jobStore";
 import { isStepUpFresh } from "@/lib/stepUpAuth";
 import StepUpModal from "@/components/auth/StepUpModal";
 import { getFriendlyErrorMessage } from "@/lib/formatError";

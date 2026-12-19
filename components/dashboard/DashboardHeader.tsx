@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Menu } from "lucide-react";
+import Menu from "lucide-react/dist/esm/icons/menu";
 import { useAuth } from "@/components/AuthProvider";
 import WalletButton from "@/components/shared/WalletButton";
 

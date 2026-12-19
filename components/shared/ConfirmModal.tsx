@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { AlertCircle, Trash2 } from "lucide-react";
+import AlertCircle from "lucide-react/dist/esm/icons/alert-circle";
+import Trash2 from "lucide-react/dist/esm/icons/trash-2";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 
 interface ConfirmModalProps {

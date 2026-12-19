@@ -12,7 +12,9 @@
  */
 
 import React, { useState } from "react";
-import { ArrowLeftRight, ShieldCheck, Rocket } from "lucide-react";
+import ArrowLeftRight from "lucide-react/dist/esm/icons/arrow-left-right";
+import ShieldCheck from "lucide-react/dist/esm/icons/shield-check";
+import Rocket from "lucide-react/dist/esm/icons/rocket";
 import { useWallet } from "@/components/WalletProvider";
 import ConfirmModal from "@/components/shared/ConfirmModal";
 import type { NetworkId } from "@/lib/wallet";

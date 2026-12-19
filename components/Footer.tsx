@@ -26,7 +26,7 @@ export default function Footer() {
             <Link href="/" className="flex items-center gap-2.5 text-[14px] font-bold text-[#B6FF4A] hover:opacity-80 transition-opacity">
               <div className="relative w-5 h-5 rounded-[4px] overflow-hidden flex-shrink-0">
                 <Image
-                  src="/logo.jpeg"
+                  src="/logo.webp"
                   alt="enclips logo"
                   width={20}
                   height={20}

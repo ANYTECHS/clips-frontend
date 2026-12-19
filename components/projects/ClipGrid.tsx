@@ -2,7 +2,8 @@
 
 import React from "react";
 import ClipCard from "./ClipCard";
-import { ListFilter, ChevronDown } from "lucide-react";
+import ListFilter from "lucide-react/dist/esm/icons/list-filter";
+import ChevronDown from "lucide-react/dist/esm/icons/chevron-down";
 import { ReadyToPostKit } from "@/lib/queries";
 import Button from "@/components/shared/Button";
 
