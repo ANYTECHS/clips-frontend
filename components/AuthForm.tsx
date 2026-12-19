@@ -2,7 +2,9 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Loader2, Eye, EyeOff } from "lucide-react";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import Eye from "lucide-react/dist/esm/icons/eye";
+import EyeOff from "lucide-react/dist/esm/icons/eye-off";
 import { useAuth } from "./AuthProvider";
 import { useRouter } from "next/navigation";
 import { z } from "zod";

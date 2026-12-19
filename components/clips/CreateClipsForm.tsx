@@ -2,19 +2,17 @@
 
 import React, { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Link as LinkIcon,
-  Upload,
-  Sparkles,
-  Check,
-  Info,
-  Loader2,
-  AlertCircle,
-  Play,
-} from "lucide-react";
+import LinkIcon from "lucide-react/dist/esm/icons/link";
+import Upload from "lucide-react/dist/esm/icons/upload";
+import Sparkles from "lucide-react/dist/esm/icons/sparkles";
+import Check from "lucide-react/dist/esm/icons/check";
+import Info from "lucide-react/dist/esm/icons/info";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import AlertCircle from "lucide-react/dist/esm/icons/alert-circle";
+import Play from "lucide-react/dist/esm/icons/play";
 import apiClient from "@/lib/apiClient";
-import { saveActiveJob } from "@/lib/processingStore";
-import { markFreeJobAsClaimed } from "@/lib/freeJobStore";
+import { saveActiveJob } from "@/lib/jobStore";
+import { markFreeJobAsClaimed } from "@/lib/jobStore";
 import { useYouTubeImport, isYouTubeUrl } from "@/lib/useYouTubeImport";
 import { uploadVideoToStorage, MAX_VIDEO_FILE_SIZE_BYTES } from "@/lib/uploadToStorage";
 import Button from "@/components/shared/Button";

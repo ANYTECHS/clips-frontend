@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { saveActiveJob } from "@/lib/processingStore";
-import { markFreeJobAsClaimed } from "@/lib/freeJobStore";
+import { saveActiveJob } from "@/lib/jobStore";
+import { markFreeJobAsClaimed } from "@/lib/jobStore";
 import apiClient from "@/lib/apiClient";
 import { uploadVideoToStorage } from "@/lib/uploadToStorage";
 import { getApiErrorMessage } from "@/lib/apiResponse";

@@ -1,7 +1,11 @@
 "use client";
 
 import React, { createContext, useContext, useState, useCallback, ReactNode } from "react";
-import { X, CheckCircle2, AlertCircle, Info, Loader2 } from "lucide-react";
+import X from "lucide-react/dist/esm/icons/x";
+import CheckCircle2 from "lucide-react/dist/esm/icons/check-circle-2";
+import AlertCircle from "lucide-react/dist/esm/icons/alert-circle";
+import Info from "lucide-react/dist/esm/icons/info";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
 
 type ToastType = "success" | "error" | "info" | "loading";
 

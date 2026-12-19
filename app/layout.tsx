@@ -5,9 +5,9 @@ import { Providers } from "@/components/providers/Providers";
 export const metadata: Metadata = {
   metadataBase: new URL("https://enclips.ai"),
   icons: {
-    icon: "/logo.jpeg",
-    shortcut: "/logo.jpeg",
-    apple: "/logo.jpeg",
+    icon: [{ url: "/logo.webp", type: "image/webp" }],
+    shortcut: "/logo.webp",
+    apple: "/logo.webp",
   },
   title: "enclips - AI Clipping",
   description: "Turn 1 long video into 100+ viral clips. Preview, pick, post & mint.",
@@ -20,7 +20,15 @@ export const metadata: Metadata = {
     siteName: "enclips",
     images: [
       {
-        url: "/logo.jpeg",
+        url: "/og-image.webp",
+        type: "image/webp",
+        width: 1200,
+        height: 630,
+        alt: "enclips AI Clipping",
+      },
+      {
+        url: "/og-image.avif",
+        type: "image/avif",
         width: 1200,
         height: 630,
         alt: "enclips AI Clipping",
@@ -33,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "enclips - AI Clipping",
     description: "Turn 1 long video into 100+ viral clips. Preview, pick, post & mint.",
-    images: ["/logo.jpeg"],
+    images: ["/og-image.webp"],
   },
   robots: {
     index: true,

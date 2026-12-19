@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import apiClient from "@/lib/apiClient";
-import { Loader2 } from "lucide-react";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
 
 function CallbackContent() {
   const searchParams = useSearchParams();

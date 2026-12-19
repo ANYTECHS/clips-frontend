@@ -1,6 +1,6 @@
 "use client";
 
-import { Wallet } from "lucide-react";
+import Wallet from "lucide-react/dist/esm/icons/wallet";
 import { useQuery } from "@tanstack/react-query";
 import DashboardLayout from "@/components/shared/DashboardLayout";
 import EarningsTable, { type EarningsRow } from "@/components/dashboard/EarningsTable";

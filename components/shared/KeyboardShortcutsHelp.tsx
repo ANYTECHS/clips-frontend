@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import X from "lucide-react/dist/esm/icons/x";
 import { SHORTCUTS } from "@/lib/keyboardShortcuts";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 

@@ -4,11 +4,16 @@ import React, { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { getDashboardData, getVideos } from "@/lib/queries";
-import { loadActiveJob, clearActiveJob } from "@/lib/processingStore";
+import { loadActiveJob, clearActiveJob } from "@/lib/jobStore";
 import DashboardLayout from "@/components/shared/DashboardLayout";
 import StatCard from "@/components/dashboard/StatCard";
 import ProjectCard from "@/components/dashboard/ProjectCard";
-import { Video, Globe, ChevronDown, Loader2, Sparkles, X } from "lucide-react";
+import Video from "lucide-react/dist/esm/icons/video";
+import Globe from "lucide-react/dist/esm/icons/globe";
+import ChevronDown from "lucide-react/dist/esm/icons/chevron-down";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import Sparkles from "lucide-react/dist/esm/icons/sparkles";
+import X from "lucide-react/dist/esm/icons/x";
 import Button from "@/components/shared/Button";
 
 interface DashboardContentProps {

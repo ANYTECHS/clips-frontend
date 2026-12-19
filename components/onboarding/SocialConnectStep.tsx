@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { MonitorPlay, Loader2 } from "lucide-react";
+import MonitorPlay from "lucide-react/dist/esm/icons/monitor-play";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
 import { InstagramIcon, YoutubeIcon } from "@/components/shared/Icons";
 import apiClient from "@/lib/apiClient";
 

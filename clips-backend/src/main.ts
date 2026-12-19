@@ -115,6 +115,10 @@ async function bootstrap() {
     app.set('trust proxy', 1);
   }
 
+  // Issue #1603 — ask the backend to emit strong ETags so the frontend proxy
+  // can forward them instead of hashing (and buffering) every response body.
+  app.set('etag', 'strong');
+
   // Validate BullMQ Redis connection configuration on startup
   const configService = app.get(ConfigService);
   const connectionConfig = getBullMQConnectionConfig(configService);

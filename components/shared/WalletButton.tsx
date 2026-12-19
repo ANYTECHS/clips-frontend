@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Loader2, Wallet } from "lucide-react";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import Wallet from "lucide-react/dist/esm/icons/wallet";
 import { useWallet } from "@/components/WalletProvider";
 import { connectStellarWallet, getConnectWalletChallenge, disconnectStellarWallet } from "@/lib/queries";
 import { signAuthMessage, getWalletAddress } from "@/lib/wallet";

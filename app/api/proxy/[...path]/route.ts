@@ -15,9 +15,12 @@ import {
 // Without this, Next.js buffers and size-limits request bodies (bad for uploads/SSE).
 export const dynamic = 'force-dynamic';
 
-// Issue #1394 — ETag support: compute a strong ETag for cacheable (JSON) GET
-// responses and honour the client's If-None-Match header, answering with
-// 304 Not Modified when the representation is unchanged.
+// Issue #1394 / #1603 — ETag support: forward the backend's ETag when it
+// provides one. Only if the backend omits it AND the response is below the
+// configurable size threshold do we compute one ourselves, so large bodies
+// are never buffered twice. Honour If-None-Match with 304 Not Modified.
+const ETAG_MAX_BYTES = Number(process.env.ETAG_MAX_BYTES) || 64 * 1024;
+
 async function computeEtag(
   req: NextRequest,
   backendRes: Response,
@@ -31,6 +34,15 @@ async function computeEtag(
   // SSE streams and binary payloads are not cacheable here.
   if (contentType.includes('text/event-stream')) return undefined;
   if (!contentType.includes('json') && !contentType.includes('text/')) return undefined;
+
+  // Prefer the backend's ETag and forward it as-is.
+  const backendEtag = responseHeaders.get('etag');
+  if (backendEtag) return backendEtag;
+
+  // Skip ETag computation for large (or unknown-size) responses.
+  const contentLength = backendRes.headers.get('content-length');
+  const size = contentLength === null ? NaN : Number(contentLength);
+  if (!Number.isFinite(size) || size < 0 || size > ETAG_MAX_BYTES) return undefined;
 
   const body = await backendRes.clone().text();
   const hash = createHash('sha256').update(`${targetUrl}:${body}`).digest('hex').slice(0, 32);

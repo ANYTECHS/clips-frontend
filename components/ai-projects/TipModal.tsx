@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import {
-  X, Wallet, Download, Loader2,
-  CheckCircle, AlertCircle, Sparkles,
-} from "lucide-react";
+import X from "lucide-react/dist/esm/icons/x";
+import Wallet from "lucide-react/dist/esm/icons/wallet";
+import Download from "lucide-react/dist/esm/icons/download";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import CheckCircle from "lucide-react/dist/esm/icons/check-circle";
+import AlertCircle from "lucide-react/dist/esm/icons/alert-circle";
+import Sparkles from "lucide-react/dist/esm/icons/sparkles";
 import { useWallet } from "@/components/WalletProvider";
 import { useToast } from "@/components/shared/ToastProvider";
 import CopyButton from "@/components/shared/CopyButton";

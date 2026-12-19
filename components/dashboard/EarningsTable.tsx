@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Wallet } from "lucide-react";
+import Wallet from "lucide-react/dist/esm/icons/wallet";
 
 export interface EarningsRow {
   id: string | number;

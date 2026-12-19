@@ -2,18 +2,16 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import {
-  Play,
-  Download,
-  Check,
-  Trash2,
-  Loader2,
-  X,
-  Volume2,
-  VolumeX,
-  Pause,
-  Sparkles,
-} from "lucide-react";
+import Play from "lucide-react/dist/esm/icons/play";
+import Download from "lucide-react/dist/esm/icons/download";
+import Check from "lucide-react/dist/esm/icons/check";
+import Trash2 from "lucide-react/dist/esm/icons/trash-2";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import X from "lucide-react/dist/esm/icons/x";
+import Volume2 from "lucide-react/dist/esm/icons/volume-2";
+import VolumeX from "lucide-react/dist/esm/icons/volume-x";
+import Pause from "lucide-react/dist/esm/icons/pause";
+import Sparkles from "lucide-react/dist/esm/icons/sparkles";
 import { triggerDownload } from "@/lib/download";
 import ReadyToPostModal from "@/components/shared/ReadyToPostModal";
 import ConfirmModal from "@/components/shared/ConfirmModal";

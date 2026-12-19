@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import Moon from "lucide-react/dist/esm/icons/moon";
+import Sun from "lucide-react/dist/esm/icons/sun";
 import { getTheme, setTheme, initTheme, type Theme } from "@/lib/theme";
 
 /** Issue #1382 — dashboard dark/light mode toggle. */

@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getProjectsData, CLIPS_PAGE_SIZE } from "@/lib/queries";
 import ProjectsContent from "@/components/projects/ProjectsContent";
-import { Loader2 } from "lucide-react";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2";
 
 function ProjectsInner() {
   const searchParams = useSearchParams();
