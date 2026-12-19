@@ -1,21 +1,6 @@
 "use client";
 
-// Issue #1368 — application-layer encryption for sensitive data at rest.
-//
-// KEY SOURCE (documented):
-//   Primary:   NEXT_PUBLIC_PII_ENCRYPTION_KEY — a 32-byte base64/hex secret
-//              injected at build time from the deployment secret store
-//              (e.g. `openssl rand -base64 32`). It must be treated as a
-//              secret; do NOT commit a real value.
-//   Fallback:  when the env var is absent (local dev), a per-installation key
-//              is generated once and stored in localStorage under
-//              "clp_pii_key_wrap" — still AES-GCM encrypted at rest, but only
-//              obfuscates against casual inspection. Production MUST set the
-//              env var for real at-rest protection.
-//
-// Format on disk: "v1.<salt_b64>.<iv_b64>.<ct_b64>" (AES-256-GCM, PBKDF2-SHA256
-// key derivation, 100k iterations). Decryption returns null for legacy
-// plaintext values so callers can migrate + re-encrypt on next write.
+
 
 const ENV_KEY = process.env.NEXT_PUBLIC_PII_ENCRYPTION_KEY || "";
 const KEY_WRAP_STORAGE = "clp_pii_key_wrap";
