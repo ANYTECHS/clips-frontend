@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
-import { apiJson } from "@/lib/apiResponse";
-import { resolveRequestId } from "@/lib/requestId";
+import { apiJson } from "@/lib/server/apiResponse";
+import { resolveRequestId } from "@/lib/server/requestId";
 
 // Deep health check endpoint (issue #1396).
 //

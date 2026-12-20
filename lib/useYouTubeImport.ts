@@ -5,7 +5,7 @@ import { saveActiveJob } from "@/lib/jobStore";
 import { markFreeJobAsClaimed } from "@/lib/jobStore";
 import apiClient from "@/lib/apiClient";
 import { uploadVideoToStorage } from "@/lib/uploadToStorage";
-import { getApiErrorMessage } from "@/lib/apiResponse";
+import { getApiErrorMessage } from "@/lib/apiError";
 
 
 export type YouTubeImportPhase =

@@ -1,7 +1,7 @@
 
 import axios from 'axios';
 import { reportError } from './errorReporting';
-import { REQUEST_ID_HEADER } from './requestId';
+import { REQUEST_ID_HEADER } from './requestHeaders';
 
 
 const getApiBaseUrl = () => {

@@ -1,11 +1,31 @@
 import React from "react";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import AuthForm from "@/components/AuthForm";
 import LandingLayout from "@/components/shared/LandingLayout";
+
+const URLForm = dynamic(
+  () => import("@/components/landing/URLForm"),
+  {
+    loading: () => (
+      <div
+        className="w-full max-w-[620px] rounded-[24px] border border-[#0e4d2a] bg-[#06351C]/60 p-6"
+        role="status"
+        aria-label="Loading clip URL form"
+      >
+        <div className="flex gap-4">
+          <div className="h-12 flex-1 animate-pulse rounded-[14px] bg-[#0e4d2a]/60" />
+          <div className="h-12 w-[130px] animate-pulse rounded-[14px] bg-[#0e4d2a]/60" />
+        </div>
+      </div>
+    ),
+  },
+);
 
 export default function Home() {
   return (
     <LandingLayout>
+      <div className="w-full flex flex-col items-center">
       <div className="w-full flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8 animate-in fade-in duration-700 zoom-in-95 my-4 sm:my-0 sm:mt-[-40px]">
         <div className="flex-1 space-y-6 sm:space-y-8 max-w-[580px] text-center lg:text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#B6FF4A]/12 border border-[#B6FF4A]/25 text-[#B6FF4A] text-[11px] font-bold tracking-[0.1em] uppercase">
@@ -41,6 +61,10 @@ export default function Home() {
         <div className="w-full max-w-[440px] flex justify-center lg:justify-end">
           <AuthForm mode="login" />
         </div>
+      </div>
+      <section className="w-full max-w-[620px] mt-16 sm:mt-24 mb-8" aria-label="Import a video">
+        <URLForm />
+      </section>
       </div>
     </LandingLayout>
   );

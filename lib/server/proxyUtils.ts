@@ -1,6 +1,9 @@
+import "server-only";
+
 import { cookies } from "next/headers";
-import { rejectDisallowedOrigin } from "@/lib/cors";
-import { REQUEST_ID_HEADER, resolveRequestId } from "@/lib/requestId";
+import { rejectDisallowedOrigin } from "@/lib/server/cors";
+import { REQUEST_ID_HEADER } from "@/lib/requestHeaders";
+import { resolveRequestId } from "@/lib/server/requestId";
 
 export interface ForwardedProxyRequest {
   requestId: string;

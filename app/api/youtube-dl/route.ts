@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
-import { apiError } from "@/lib/apiResponse";
-import { resolveRequestId, withRequestId } from "@/lib/requestId";
+import { apiError } from "@/lib/server/apiResponse";
+import { resolveRequestId, withRequestId } from "@/lib/server/requestId";
 
 export const dynamic = "force-dynamic";
 

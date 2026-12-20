@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
-import { apiError, apiJson } from "@/lib/apiResponse";
-import { resolveRequestId } from "@/lib/requestId";
+import { apiError, apiJson } from "@/lib/server/apiResponse";
+import { resolveRequestId } from "@/lib/server/requestId";
 import { Innertube } from "youtubei.js";
 
 export const dynamic = "force-dynamic";

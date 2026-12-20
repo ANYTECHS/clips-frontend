@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createHash } from 'crypto';
-import { logApiRequest, shouldLogBody } from '@/lib/apiLogger';
-import { apiError } from '@/lib/apiResponse';
-import { REQUEST_ID_HEADER } from '@/lib/requestId';
+import { logApiRequest, shouldLogBody } from '@/lib/server/apiLogger';
+import { apiError } from '@/lib/server/apiResponse';
+import { REQUEST_ID_HEADER } from '@/lib/requestHeaders';
 import { buildForwardHeaders } from '@/lib/server/proxyUtils';
 import {
   InvalidCursorError,

@@ -71,7 +71,7 @@ const eslintConfig = [
   },
   {
     // Issue #1390 — API routes must build JSON responses with the shared
-    // helpers in lib/apiResponse.ts so every error uses the standard
+    // helpers in lib/server/apiResponse.ts so every error uses the standard
     // `{ error, message, code? }` envelope.
     files: ["app/api/**/*.ts"],
     rules: {
@@ -79,11 +79,11 @@ const eslintConfig = [
         "error",
         {
           selector: "CallExpression[callee.object.name='NextResponse'][callee.property.name='json']",
-          message: "Use apiJson()/apiError() from '@/lib/apiResponse' instead of NextResponse.json().",
+          message: "Use apiJson()/apiError() from '@/lib/server/apiResponse' instead of NextResponse.json().",
         },
         {
           selector: "CallExpression[callee.object.name='Response'][callee.property.name='json']",
-          message: "Use apiJson()/apiError() from '@/lib/apiResponse' instead of Response.json().",
+          message: "Use apiJson()/apiError() from '@/lib/server/apiResponse' instead of Response.json().",
         },
       ],
     },
