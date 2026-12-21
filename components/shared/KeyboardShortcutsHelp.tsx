@@ -11,8 +11,10 @@ import { useFocusTrap } from "@/lib/useFocusTrap";
  * Announced to screen readers via role="dialog" + aria-modal + a live-region
  * title. Shortcuts are grouped by category.
  */
-export default function KeyboardShortcutsHelp() {
-  const [open, setOpen] = useState(false);
+export default function KeyboardShortcutsHelp({
+  initialOpen = false,
+}: { initialOpen?: boolean } = {}) {
+  const [open, setOpen] = useState(initialOpen);
   const trapRef = useFocusTrap<HTMLDivElement>(open);
 
   useEffect(() => {
