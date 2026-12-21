@@ -38,4 +38,11 @@ describe("ToastItem ARIA live region", () => {
     const html = renderToStaticMarkup(<ToastItem toast={toast} onRemove={() => {}} />);
     expect(html).toContain("Upload complete");
   });
+
+  // #1576 — the dismiss button was icon-only (an <X>) with no accessible name.
+  it("the dismiss button has an accessible label", () => {
+    const toast: Toast = { id: "4", message: "Saved", type: "success" };
+    const html = renderToStaticMarkup(<ToastItem toast={toast} onRemove={() => {}} />);
+    expect(html).toContain('aria-label="Dismiss notification"');
+  });
 });

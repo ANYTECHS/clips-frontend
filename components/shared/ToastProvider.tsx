@@ -86,10 +86,14 @@ export function ToastItem({ toast, onRemove }: { toast: Toast; onRemove: () => v
       aria-live={isError ? "assertive" : "polite"}
       className={`pointer-events-auto flex items-center gap-3 px-4 py-4 rounded-2xl border backdrop-blur-md animate-in slide-in-from-right-full duration-300 ${bgClasses[toast.type]}`}
     >
-      <div className="shrink-0">{icons[toast.type]}</div>
+      <div className="shrink-0" aria-hidden="true">{icons[toast.type]}</div>
       <p className="text-[14px] font-medium text-white flex-1 leading-tight">{toast.message}</p>
-      <button onClick={onRemove} className="shrink-0 p-1 text-white/40 hover:text-white transition-colors">
-        <X className="w-4 h-4" />
+      <button
+        onClick={onRemove}
+        aria-label="Dismiss notification"
+        className="shrink-0 p-1 text-white/40 hover:text-white transition-colors"
+      >
+        <X className="w-4 h-4" aria-hidden="true" />
       </button>
     </div>
   );
