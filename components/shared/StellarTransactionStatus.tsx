@@ -27,8 +27,12 @@ export default function StellarTransactionStatus({
 
   return (
     <div className="w-full rounded-xl border border-[#0e4d2a] bg-[#042413] p-3 text-left">
-      <div className={`flex items-center gap-2 text-[12px] font-bold ${statusInfo.className}`}>
-        <StatusIcon className={`h-4 w-4 shrink-0 ${status === "pending" ? "animate-spin" : ""}`} />
+      <div
+        aria-live="polite"
+        aria-atomic="true"
+        className={`flex items-center gap-2 text-[12px] font-bold ${statusInfo.className}`}
+      >
+        <StatusIcon className={`h-4 w-4 shrink-0 ${status === "pending" ? "animate-spin" : ""}`} aria-hidden="true" />
         <span>{statusInfo.label}</span>
       </div>
       {hash && (
