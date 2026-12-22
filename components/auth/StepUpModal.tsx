@@ -6,7 +6,9 @@ import apiClient from "@/lib/apiClient";
 import { signAuthMessage, ensureHexSignature } from "@/lib/wallet";
 import { markStepUpVerified } from "@/lib/stepUpAuth";
 import Button from "@/components/shared/Button";
-import FieldError from "@/components/shared/FieldError";
+import FieldError, { fieldErrorProps } from "@/components/shared/FieldError";
+
+const STEP_UP_ERROR_ID = "stepup-password-error";
 
 interface StepUpModalProps {
   isOpen: boolean;
@@ -85,13 +87,14 @@ export default function StepUpModal({ isOpen, user, onClose, onVerified }: StepU
               placeholder="Re-enter your password"
               autoComplete="current-password"
               className="w-full bg-[#042413] border border-[#0e4d2a] text-[#F4F7EF] focus:border-[#39FF14]/70 rounded-[12px] px-4 py-3 text-[14px] focus:outline-none placeholder-[#90A89C]/50"
+              {...fieldErrorProps(STEP_UP_ERROR_ID, !!error)}
             />
           ) : (
             <p className="text-[13px] text-[#90A89C]">
               You&apos;ll be asked to sign a verification message in your wallet.
             </p>
           )}
-          <FieldError message={error} />
+          <FieldError id={STEP_UP_ERROR_ID} message={error} />
           <div className="flex gap-3">
             <Button type="button" variant="outline" onClick={onClose} className="flex-1">
               Cancel
