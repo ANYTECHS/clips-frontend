@@ -4,6 +4,11 @@
 // Sensitive actions (send/mint) require a fresh verification no older than
 // STEP_UP_WINDOW_MS. The verified timestamp is kept in sessionStorage so it
 // survives reloads within the tab but not across sessions.
+//
+// This timestamp is a UX hint only. Replay protection is enforced by the API:
+// step-up challenges expire after 5 minutes and are invalidated server-side on
+// first use (clips-backend/src/auth/step-up-challenge.service.ts). Keep
+// STEP_UP_WINDOW_MS in sync with STEP_UP_CHALLENGE_TTL_SECONDS there.
 
 export const STEP_UP_WINDOW_MS = 5 * 60 * 1000; // 5 minutes
 

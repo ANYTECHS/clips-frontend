@@ -12,6 +12,7 @@ import { CookieService } from './cookie.service';
 import { DeviceFingerprintService } from './device-fingerprint.service';
 import { BruteForceProtectionService } from './brute-force-protection.service';
 import { PasswordResetRateLimiterService } from './password-reset-rate-limiter.service';
+import { StepUpChallengeService } from './step-up-challenge.service';
 import { PrismaModule } from '../prisma/prisma.module';
 import { CsrfModule } from '../csrf/csrf.module';
 import { BullModule } from '@nestjs/bullmq';
@@ -62,6 +63,7 @@ import { QueueOverflowService } from '../common/queue/queue-overflow.service';
     DeviceFingerprintService,
     BruteForceProtectionService,
     PasswordResetRateLimiterService,
+    StepUpChallengeService,
     EmailDeliveryService,
     EmailDeliveryProcessor,
     AdminGuard,
