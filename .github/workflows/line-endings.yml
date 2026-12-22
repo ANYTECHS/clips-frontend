@@ -1,0 +1,33 @@
+name: line-endings
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for CRLF line endings and missing final newlines
+        run: |
+          status=0
+
+          # Text files only (-I skips binaries) that contain a carriage return.
+          crlf_files="$(git grep -I -l $'\r' || true)"
+          if [ -n "$crlf_files" ]; then
+            while IFS= read -r file; do
+              echo "::error file=$file::CRLF line endings found (use LF)"
+            done <<< "$crlf_files"
+            status=1
+          fi
+
+          # Non-empty text files whose last byte is not a newline.
+          while IFS= read -r file; do
+            if [ -s "$file" ] && [ -n "$(tail -c1 "$file")" ]; then
+              echo "::error file=$file::Missing trailing newline"
+              status=1
+            fi
+          done < <(git grep -I -l '' || true)
+
+          exit $status

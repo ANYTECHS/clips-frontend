@@ -132,15 +132,6 @@ export default function SelectionFooter({ count, selectedIds, onDelete, onClearS
 
           {/* Right: platform picker + auto-post */}
           <div className="flex flex-col sm:flex-row items-center gap-4 relative">
-            {/* Auto-posting badge indicator */}
-            {/* <div className="flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-[#042413] border border-[#0e4d2a] text-[#B6FF4A] font-black text-[12px] select-none">
-              <Zap className="w-4 h-4 fill-[#B6FF4A]" />
-              <span>AUTO-POSTING</span>
-              <span className="px-2 py-0.5 rounded-full bg-[#B6FF4A]/15 border border-[#B6FF4A]/30 text-[#B6FF4A] text-[9px] font-black uppercase tracking-wider">
-                Coming Soon
-              </span>
-            </div> */}
-
             {/* Platform selector */}
             <div className="relative z-[100]">
               <button
