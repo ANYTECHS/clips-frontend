@@ -59,3 +59,12 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 .claude/
 issue.md
 skills-lock.json
+# Debug output artefacts (git log/status snapshots, build error dumps, diffs).
+# These are local-only; if a real .txt file ever needs committing, add an
+# explicit `!path/to/file.txt` exception below.
+*.txt
+
+# Personal developer workflow scripts (commit/push/PR helpers). Shared
+# scripts belong in scripts/ (documented in README.md) or .github/workflows/.
+/*.sh
+/*.bat
