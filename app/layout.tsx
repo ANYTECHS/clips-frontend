@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Providers } from "@/components/providers/Providers";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
+import { DEFAULT_LOCALE, getLocaleDir } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://enclips.ai"),
@@ -55,8 +56,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // The server renders the default locale; I18nProvider then syncs
+  // <html lang/dir> to the user's active locale on the client.
+  const locale = DEFAULT_LOCALE;
   return (
-    <html lang="en" dir="ltr" suppressHydrationWarning>
+    <html lang={locale} dir={getLocaleDir(locale)} suppressHydrationWarning>
       <body className="font-sans antialiased" suppressHydrationWarning>
         <ServiceWorkerRegistration />
         <a

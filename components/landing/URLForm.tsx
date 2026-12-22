@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Loader2 from "lucide-react/dist/esm/icons/loader-2";
 import Link2 from "lucide-react/dist/esm/icons/link-2";
 import AlertCircle from "lucide-react/dist/esm/icons/alert-circle";
 import Play from "lucide-react/dist/esm/icons/play";

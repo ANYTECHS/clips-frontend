@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { useAuth, type User } from "@/components/AuthProvider";
+import type { User } from "@/components/AuthProvider";
 import apiClient from "@/lib/apiClient";
 import { signAuthMessage, ensureHexSignature } from "@/lib/wallet";
 import { markStepUpVerified } from "@/lib/stepUpAuth";
