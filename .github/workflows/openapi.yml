@@ -15,10 +15,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      # Rules are configured in redocly.yaml (recommended ruleset). Any
+      # Rules are configured in docs/redocly.yaml (recommended ruleset). Any
       # structural or rule error fails the job.
       - name: Redocly lint
-        run: npx --yes @redocly/cli@1.34.0 lint docs/openapi.yaml --format=github-actions
+        run: npx --yes @redocly/cli@1.34.0 lint docs/openapi.yaml --config docs/redocly.yaml --format=github-actions
 
   contract-tests:
     name: Spec / route contract tests

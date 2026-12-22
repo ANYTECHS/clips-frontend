@@ -83,6 +83,13 @@ Select file → click "Generate Clips"
   → clips appear in grid with preview + download
 ```
 
+### API Documentation
+The route handlers in `app/api` are described by the OpenAPI spec in [`docs/openapi.yaml`](docs/openapi.yaml). The spec is linted in CI with Redocly using the config in [`docs/redocly.yaml`](docs/redocly.yaml):
+
+```bash
+npx @redocly/cli lint docs/openapi.yaml --config docs/redocly.yaml
+```
+
 ---
 
 ## Pages

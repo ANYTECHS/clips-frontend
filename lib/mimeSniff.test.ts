@@ -2,8 +2,12 @@
 import { sniffMime, validateMime } from "./mimeSniff";
 
 const enc = new TextEncoder();
-const bytes = (s: string) => enc.encode(s);
-const u8 = (arr: number[]) => new Uint8Array(arr);
+function bytes(s: string) {
+  return enc.encode(s);
+}
+function u8(arr: number[]) {
+  return new Uint8Array(arr);
+}
 
 function ftyp(brand = "isom"): Uint8Array {
   const b = new Uint8Array(32);

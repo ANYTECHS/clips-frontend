@@ -148,6 +148,33 @@ progress.
 - Never expose `API_URL` or backend credentials through `NEXT_PUBLIC_*`.
 - Update related documentation when behavior or setup changes.
 
+## Function declaration style in `lib/`
+
+Prefer named `function` declarations for every function defined at module
+scope in `lib/`, exported or not:
+
+```ts
+// ✅ Do
+export async function getClipById(id: string) {
+  const response = await apiClient.get(`/clips/${id}`);
+  return response.data;
+}
+
+// ❌ Don't
+export const getClipById = async (id: string) => {
+  const response = await apiClient.get(`/clips/${id}`);
+  return response.data;
+};
+```
+
+Arrow functions are fine for nested helpers, closures and inline callbacks
+(for example event handlers inside a hook or `array.map(...)` callbacks).
+Function expressions assigned to variables (`const fn = function () {}`) are
+not allowed.
+
+ESLint enforces this for `lib/**` through `func-style` (`"declaration"`) and a
+`no-restricted-syntax` rule that rejects module-scope arrow functions.
+
 ## Component barrel exports
 
 Sub-directories with ≥3 components must have an `index.ts` barrel. Barrels

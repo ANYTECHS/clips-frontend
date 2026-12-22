@@ -3,14 +3,14 @@ import { reportError } from './errorReporting';
 import { REQUEST_ID_HEADER } from './requestHeaders';
 
 
-const getApiBaseUrl = () => {
+function getApiBaseUrl() {
   if (typeof window === 'undefined') {
 
     return process.env.API_URL || 'https://clipcash-api.onrender.com';
   }
 
   return '/api/proxy';
-};
+}
 
 const API_BASE_URL = getApiBaseUrl();
 

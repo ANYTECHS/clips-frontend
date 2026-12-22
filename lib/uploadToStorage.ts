@@ -17,13 +17,13 @@ export interface StorageUploadResult {
   videoId?: string;
 }
 
-const sendPutWithProgress = (
+function sendPutWithProgress(
   targetUrl: string,
   file: File,
   contentType: string,
   onProgress: (pct: number) => void,
-) =>
-  uploadWithProgress({
+) {
+  return uploadWithProgress({
     url: targetUrl,
     method: "PUT",
     body: file,
@@ -31,6 +31,7 @@ const sendPutWithProgress = (
     onProgress,
     networkErrorMessage: "NETWORK_OR_CORS_ERROR",
   });
+}
 
 export async function uploadVideoToStorage(
   file: File,

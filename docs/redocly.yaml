@@ -1,7 +1,7 @@
 # Issue #1389 — OpenAPI lint configuration (used by `.github/workflows/openapi.yml`).
 apis:
   frontend:
-    root: docs/openapi.yaml
+    root: ./openapi.yaml
 
 extends:
   - recommended

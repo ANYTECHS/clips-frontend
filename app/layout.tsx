@@ -3,36 +3,47 @@ import "./globals.css";
 import { Providers } from "@/components/providers/Providers";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
 
+const SITE_TITLE = "enclips - AI Clipping";
+const SITE_DESCRIPTION = "Turn 1 long video into 100+ viral clips. Preview, pick, post & mint.";
+const OG_IMAGE_ALT = "enclips AI Clipping";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://enclips.ai"),
   icons: {
-    icon: [{ url: "/logo.webp", type: "image/webp" }],
-    shortcut: "/logo.webp",
-    apple: "/logo.webp",
+    icon: [{ url: "/favicon.ico", sizes: "16x16 32x32", type: "image/x-icon" }],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
-  title: "enclips - AI Clipping",
-  description: "Turn 1 long video into 100+ viral clips. Preview, pick, post & mint.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   keywords: ["enclips", "AI clipping", "viral videos", "video editing", "content creation", "SaaS", "video shorts"],
   authors: [{ name: "enclips Team" }],
   openGraph: {
-    title: "enclips - AI Clipping",
-    description: "Turn 1 long video into 100+ viral clips. Preview, pick, post & mint.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: "https://enclips.ai",
     siteName: "enclips",
     images: [
+      {
+        url: "/og-image.png",
+        type: "image/png",
+        width: 1200,
+        height: 630,
+        alt: OG_IMAGE_ALT,
+      },
       {
         url: "/og-image.webp",
         type: "image/webp",
         width: 1200,
         height: 630,
-        alt: "enclips AI Clipping",
+        alt: OG_IMAGE_ALT,
       },
       {
         url: "/og-image.avif",
         type: "image/avif",
         width: 1200,
         height: 630,
-        alt: "enclips AI Clipping",
+        alt: OG_IMAGE_ALT,
       },
     ],
     locale: "en_US",
@@ -40,9 +51,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "enclips - AI Clipping",
-    description: "Turn 1 long video into 100+ viral clips. Preview, pick, post & mint.",
-    images: ["/og-image.webp"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [{ url: "/og-image.png", alt: OG_IMAGE_ALT }],
   },
   robots: {
     index: true,
