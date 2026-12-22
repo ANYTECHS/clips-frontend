@@ -21,6 +21,16 @@ export default function Navbar({ variant = "landing", sticky = false }: NavbarPr
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
+  const wasMobileMenuOpen = useRef(false);
+  const mobileMenuId = "navbar-mobile-menu";
+
+  useEffect(() => {
+    if (wasMobileMenuOpen.current && !mobileMenuOpen) {
+      mobileMenuButtonRef.current?.focus();
+    }
+    wasMobileMenuOpen.current = mobileMenuOpen;
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -132,50 +142,59 @@ export default function Navbar({ variant = "landing", sticky = false }: NavbarPr
             </div>
           )}
           
-          <button 
+          <button
+            ref={mobileMenuButtonRef}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="lg:hidden text-[#90A89C] hover:text-[#F4F7EF] transition-colors p-2"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls={mobileMenuId}
           >
             {mobileMenuOpen ? <X className="w-6 h-6 text-[#B6FF4A]" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </header>
 
-      {mobileMenuOpen && (
-        <div className="lg:hidden w-full bg-[#031d0f] border-b border-[#0e4d2a] px-6 py-6 space-y-4 animate-in slide-in-from-top-4 duration-300">
-          <div className="flex flex-col space-y-3">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              if (link.disabled) {
-                return (
-                  <div
-                    key={link.label}
-                    className="flex items-center justify-between py-2 text-[14px] font-bold uppercase tracking-wider text-[#5A7A6B]"
-                  >
-                    <span>{link.label}</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#06351C] border border-[#0e4d2a] text-[#90A89C] font-semibold lowercase tracking-normal">
-                      coming soon
-                    </span>
-                  </div>
-                );
-              }
+      <div
+        id={mobileMenuId}
+        aria-hidden={!mobileMenuOpen}
+        className={
+          mobileMenuOpen
+            ? "lg:hidden w-full bg-[#031d0f] border-b border-[#0e4d2a] px-6 py-6 space-y-4 animate-in slide-in-from-top-4 duration-300"
+            : "hidden"
+        }
+      >
+        <div className="flex flex-col space-y-3">
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            if (link.disabled) {
               return (
-                <Link
+                <div
                   key={link.label}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center justify-between py-2 text-[14px] font-bold uppercase tracking-wider transition-colors ${
-                    isActive ? "text-[#B6FF4A]" : "text-[#90A89C] hover:text-[#F4F7EF]"
-                  }`}
+                  className="flex items-center justify-between py-2 text-[14px] font-bold uppercase tracking-wider text-[#5A7A6B]"
                 >
                   <span>{link.label}</span>
-                </Link>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#06351C] border border-[#0e4d2a] text-[#90A89C] font-semibold lowercase tracking-normal">
+                    coming soon
+                  </span>
+                </div>
               );
-            })}
-          </div>
+            }
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center justify-between py-2 text-[14px] font-bold uppercase tracking-wider transition-colors ${
+                  isActive ? "text-[#B6FF4A]" : "text-[#90A89C] hover:text-[#F4F7EF]"
+                }`}
+              >
+                <span>{link.label}</span>
+              </Link>
+            );
+          })}
         </div>
-      )}
+      </div>
     </nav>
   );
 }

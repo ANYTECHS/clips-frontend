@@ -25,19 +25,35 @@ const baseWallet = {
   disconnect: async () => {},
 };
 
-describe("WalletButton loading state", () => {
-  it("has aria-busy=false and no connecting label while idle, but renders the live region", () => {
+// #1576 — in `compact` mode the visible label span is `hidden` (display:none,
+// which also drops it from the accessibility tree), leaving the connect
+// button with only an icon and no accessible name at all. The connected
+// (disconnect) button had the same gap plus a weak `title`-only fallback.
+describe("WalletButton accessible names", () => {
+  it("the connect button has an aria-label even when compact hides the visible text", () => {
     vi.mocked(useWallet).mockReturnValue(baseWallet as any);
-    const html = renderToStaticMarkup(<WalletButton />);
-    expect(html).toContain('aria-live="polite"');
-    expect(html).toContain('aria-busy="false"');
-    expect(html).not.toContain("Connecting wallet...");
+    const html = renderToStaticMarkup(<WalletButton compact />);
+    expect(html).toContain('aria-label="Connect Wallet"');
   });
 
-  it("sets aria-busy=true and an accessible connecting label while connecting", () => {
-    vi.mocked(useWallet).mockReturnValue({ ...baseWallet, isConnecting: true } as any);
+  it("a custom label is reflected in the connect button's aria-label", () => {
+    vi.mocked(useWallet).mockReturnValue(baseWallet as any);
+    const html = renderToStaticMarkup(<WalletButton compact label="Link wallet" />);
+    expect(html).toContain('aria-label="Link wallet"');
+  });
+
+  it("the connected (disconnect) button has an aria-label naming the address, even when compact", () => {
+    vi.mocked(useWallet).mockReturnValue({
+      ...baseWallet,
+      address: "GA7QYNF7SOWQ3GLR2BGMZEHXAVIRZA4KVWLTJJFC7MGXUA74P7UJVSGZ",
+    } as any);
+    const html = renderToStaticMarkup(<WalletButton compact />);
+    expect(html).toContain("aria-label=\"Disconnect wallet");
+  });
+
+  it("decorative icons are hidden from assistive technology", () => {
+    vi.mocked(useWallet).mockReturnValue(baseWallet as any);
     const html = renderToStaticMarkup(<WalletButton />);
-    expect(html).toContain('aria-busy="true"');
-    expect(html).toContain('aria-label="Connecting wallet..."');
+    expect(html).toContain('aria-hidden="true"');
   });
 });

@@ -17,7 +17,7 @@ export default function Logo({ variant = "full", className = "", size = 32 }: Lo
       >
         <Image
           src="/logo.webp"
-          alt="enclips logo"
+          alt="enclips"
           width={size}
           height={size}
           className="object-contain w-full h-full rounded-lg"
@@ -28,8 +28,13 @@ export default function Logo({ variant = "full", className = "", size = 32 }: Lo
   }
 
   return (
+    // #1597: aria-label names the link once ("enclips home") so a screen
+    // reader doesn't also narrate the image's own alt text plus the
+    // visible "en"/"clips" spans — the image below is aria-hidden and has
+    // no alt (purely decorative once the link itself is labeled).
     <Link
       href="/"
+      aria-label="enclips home"
       className={`flex items-center gap-2.5 text-[20px] font-extrabold tracking-tight text-[#B6FF4A] hover:opacity-90 transition-opacity ${className}`}
     >
       <div
@@ -38,14 +43,15 @@ export default function Logo({ variant = "full", className = "", size = 32 }: Lo
       >
         <Image
           src="/logo.webp"
-          alt="enclips logo"
+          alt=""
+          aria-hidden="true"
           width={size}
           height={size}
           className="object-contain w-full h-full rounded-[8px]"
           priority
         />
       </div>
-      <span>
+      <span aria-hidden="true">
       <span className="font-extrabold tracking-tight text-white">en</span>
       <span className="font-extrabold tracking-tight text-[#B6FF4A]">clips</span>
       </span>

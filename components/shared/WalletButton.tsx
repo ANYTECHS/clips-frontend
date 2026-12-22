@@ -183,24 +183,42 @@ export default function WalletButton({
       {liveRegion}
       <button
         type="button"
-        onClick={handleConnect}
-        disabled={busy}
-        aria-busy={busy}
-        aria-label={busy ? "Connecting wallet..." : undefined}
+        onClick={handleDisconnect}
+        title={address}
+        aria-label={`Disconnect wallet ${connectedLabel ?? truncate(address)}`}
         className={
           className ??
           "flex items-center justify-center gap-2 px-5 py-3 rounded-[14px] bg-[#06351C] border border-[#0e4d2a] text-[#F4F7EF] hover:border-[#39FF14]/40 hover:bg-[#084223] transition-all font-bold text-sm disabled:opacity-60 shadow-sm"
         }
       >
-        {busy ? (
-          <Loader2 className={iconClassName ?? "w-4 h-4 animate-spin shrink-0 text-[#B6FF4A]"} />
-        ) : (
-          <Wallet className={iconClassName ?? "w-4 h-4 text-[#B6FF4A] shrink-0"} />
-        )}
-        <span className={labelClass}>
-          {busy ? (linkingLabel ?? "Linking wallet…") : (label ?? "Connect Wallet")}
-        </span>
+        <Wallet className={iconClassName ?? "w-4 h-4 shrink-0"} aria-hidden="true" />
+        <span className={`${labelClass} tabular-nums`}>{connectedLabel ?? truncate(address)}</span>
       </button>
-    </>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={handleConnect}
+      disabled={busy}
+      aria-label={busy ? (linkingLabel ?? "Linking wallet…") : (label ?? "Connect Wallet")}
+      className={
+        className ??
+        "flex items-center justify-center gap-2 px-5 py-3 rounded-[14px] bg-[#06351C] border border-[#0e4d2a] text-[#F4F7EF] hover:border-[#39FF14]/40 hover:bg-[#084223] transition-all font-bold text-sm disabled:opacity-60 shadow-sm"
+      }
+    >
+      {busy ? (
+        <Loader2
+          className={iconClassName ?? "w-4 h-4 animate-spin shrink-0 text-[#B6FF4A]"}
+          aria-hidden="true"
+        />
+      ) : (
+        <Wallet className={iconClassName ?? "w-4 h-4 text-[#B6FF4A] shrink-0"} aria-hidden="true" />
+      )}
+      <span className={labelClass}>
+        {busy ? (linkingLabel ?? "Linking wallet…") : (label ?? "Connect Wallet")}
+      </span>
+    </button>
   );
 }

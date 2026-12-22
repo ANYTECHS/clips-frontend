@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import X from "lucide-react/dist/esm/icons/x";
 import Download from "lucide-react/dist/esm/icons/download";
@@ -65,6 +65,17 @@ function resolvePlatformUrl(platform: "tiktok" | "shorts" | "reels" | "x", rawUr
 }
 
 export default function ReadyToPostModal({ clip, onClose }: ReadyToPostModalProps) {
+  // Captures whatever had focus right before this modal mounted (the button
+  // that opened it) and restores focus there on unmount, so keyboard users
+  // don't lose their place on the page when the modal closes.
+  const triggerRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    triggerRef.current = typeof document !== "undefined" ? (document.activeElement as HTMLElement | null) : null;
+    return () => {
+      triggerRef.current?.focus?.();
+    };
+  }, []);
+
   const [kit, setKit] = useState<ReadyToPostKit | null>(clip.readyToPostKit || null);
   const [_loadingKit, setLoadingKit] = useState(!clip.readyToPostKit);
 
