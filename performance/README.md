@@ -43,3 +43,14 @@ credentials.
 
 With valid session credentials the expected behavior is non-error responses;
 pass `AUTHORIZATION`/`COOKIES` to the script when you want to include them.
+
+## Lighthouse CI
+
+Config: [`lighthouserc.json`](lighthouserc.json) — runs Lighthouse three times
+against the production site and asserts minimum category scores
+(accessibility and best-practices ≥ 0.9 fail the run; performance ≥ 0.7 and
+SEO ≥ 0.8 only warn).
+
+```bash
+npx @lhci/cli autorun --config=performance/lighthouserc.json
+```

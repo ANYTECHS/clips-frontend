@@ -43,13 +43,6 @@ export default function DashboardHeader({ onMenuClick, menuOpen = false }: Heade
             responsiveCompact
             className="h-11 px-3 sm:px-4 rounded-xl bg-[#06351C] border border-[#0e4d2a] text-[#F4F7EF] hover:border-[#39FF14]/40 hover:bg-[#084223] transition-all text-xs sm:text-sm flex items-center justify-center gap-2 shrink-0 shadow-sm"
           />
-          {/* <button
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#06351C] border border-[#0e4d2a] flex items-center justify-center text-[#90A89C] hover:text-[#F4F7EF] hover:border-[#39FF14]/40 transition-colors relative shrink-0"
-            aria-label="Notifications"
-          >
-            <Bell className="w-4 h-4 sm:w-5 sm:h-5" />
-          </button> */}
-
           <div className="relative group shrink-0">
             <button
               disabled
