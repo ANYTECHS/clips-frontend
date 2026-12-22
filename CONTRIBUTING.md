@@ -139,6 +139,29 @@ progress.
 - [ ] The PR description includes the issue link and screenshots for UI work.
 - [ ] No secrets or local environment files are included.
 
+## Where documentation lives
+
+Keep documentation in these canonical locations instead of adding new notes
+files to the repository root:
+
+- [README.md](README.md) — setup, environment variables, routes and feature
+  status.
+- [docs/](docs/) — longer-lived technical docs:
+  [ARCHITECTURE.md](docs/ARCHITECTURE.md),
+  [BACKEND_INTEGRATION.md](docs/BACKEND_INTEGRATION.md) (backend endpoints,
+  SSE, error handling, troubleshooting), [WALLET.md](docs/WALLET.md)
+  (Stellar wallet), [API.md](docs/API.md),
+  [IMPORT_STANDARDS.md](docs/IMPORT_STANDARDS.md),
+  [SESSION_SECURITY.md](docs/SESSION_SECURITY.md) and ADRs in
+  [docs/adr/](docs/adr/README.md).
+- [scripts/README.md](scripts/README.md) — repository scripts.
+- [clips-backend/README.md](clips-backend/README.md) — the backend service.
+
+Update the relevant document in the same PR when behavior or setup changes.
+Fix logs and status reports belong in the PR description, not in committed
+files. Personal workflow scripts (commit/push/PR helpers) and debug output
+must not be committed.
+
 ## Development conventions
 
 - Use 2-space indentation and the existing TypeScript style.

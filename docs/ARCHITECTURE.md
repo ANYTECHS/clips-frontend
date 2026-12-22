@@ -67,4 +67,6 @@ propose a new one (start from [`adr/template.md`](adr/template.md)).
 
 - [README.md](../README.md) — setup, routes and feature status
 - [docs/api-versioning.md](api-versioning.md)
+- [docs/BACKEND_INTEGRATION.md](BACKEND_INTEGRATION.md) — backend endpoints, SSE and error handling
+- [docs/WALLET.md](WALLET.md) — Stellar wallet integration
 - [clips-backend/README.md](../clips-backend/README.md) — backend architecture and services

@@ -52,6 +52,21 @@ For a complete guided setup and contribution workflow, see
 
 ---
 
+## Documentation
+
+| Topic | Location |
+|-------|----------|
+| Architecture, key flows and ADRs | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/adr/](docs/adr/README.md) |
+| Backend endpoints, SSE, error handling, troubleshooting | [docs/BACKEND_INTEGRATION.md](docs/BACKEND_INTEGRATION.md) |
+| Stellar wallet connection and network switching | [docs/WALLET.md](docs/WALLET.md) |
+| Frontend `/api/*` conventions and OpenAPI spec | [docs/API.md](docs/API.md), [docs/openapi.yaml](docs/openapi.yaml) |
+| Import layering rules | [docs/IMPORT_STANDARDS.md](docs/IMPORT_STANDARDS.md) |
+| Session security | [docs/SESSION_SECURITY.md](docs/SESSION_SECURITY.md) |
+| Repository scripts | [scripts/README.md](scripts/README.md) |
+| Backend service | [clips-backend/README.md](clips-backend/README.md) |
+
+---
+
 ## Architecture
 
 ### Proxy Route
@@ -155,6 +170,7 @@ These items are blocked on backend changes:
 - `window.confirm()` is removed from delete flows — replaced with inline confirmation UI
 - `alert()` is removed from all flows — replaced with in-app toast notifications
 - Stellar wallet address is stored in `WalletProvider` state only (removed from `localStorage`)
+- `dangerouslySetInnerHTML` is not used; any future usage must wrap its markup in `sanitize()` from `app/lib/sanitize.ts` (an ESLint rule warns on un-sanitized usage)
 
 ## Secrets Rotation Runbook
 

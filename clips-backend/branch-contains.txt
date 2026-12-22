@@ -1,3 +1,0 @@
-  main
-* test/video-clip-fixtures
-  testing/add-fixtures

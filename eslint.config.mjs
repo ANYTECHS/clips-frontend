@@ -39,6 +39,30 @@ const eslintConfig = [
     },
   },
   {
+    // Issue #1363 — dangerouslySetInnerHTML is an XSS vector. Every usage must
+    // pass its markup through sanitize() from '@/app/lib/sanitize' (or
+    // '@/lib/sanitize' outside app/): `{{ __html: sanitize(markup) }}`.
+    // (app/api/** overrides no-restricted-syntax below, but holds no JSX.)
+    files: ["**/*.{jsx,tsx}"],
+    rules: {
+      "no-restricted-syntax": [
+        "warn",
+        {
+          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML'] > JSXExpressionContainer > :not(ObjectExpression)",
+          message: "Pass an inline object to dangerouslySetInnerHTML: {{ __html: sanitize(markup) }} (see app/lib/sanitize.ts).",
+        },
+        {
+          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML'] > JSXExpressionContainer > ObjectExpression > Property[key.name='__html'][value.type!='CallExpression']",
+          message: "Un-sanitized dangerouslySetInnerHTML: wrap the markup in sanitize() from '@/app/lib/sanitize'.",
+        },
+        {
+          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML'] > JSXExpressionContainer > ObjectExpression > Property[key.name='__html'][value.type='CallExpression'][value.callee.name!='sanitize']",
+          message: "Un-sanitized dangerouslySetInnerHTML: wrap the markup in sanitize() from '@/app/lib/sanitize'.",
+        },
+      ],
+    },
+  },
+  {
     // Issue #1347 — layering: lib/ is the bottom layer and must not reach up
     // into UI (components/) or routes (app/).
     files: ["lib/**/*.{ts,tsx}"],
