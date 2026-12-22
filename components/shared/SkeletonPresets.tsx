@@ -152,7 +152,12 @@ export function BalanceCardSkeleton() {
 /** Mirrors the wallet transaction list. */
 export function TransactionListSkeleton({ rows = 5 }: { rows?: number }) {
   return (
-    <div className="rounded-2xl border border-[#0e4d2a] bg-[#06351C] overflow-hidden">
+    <div
+      className="rounded-2xl border border-[#0e4d2a] bg-[#06351C] overflow-hidden"
+      role="status"
+      aria-busy="true"
+      aria-label="Loading transactions"
+    >
       <div className="p-4 sm:p-6 border-b border-[#0e4d2a]">
         <Skeleton w="w-40" h="h-5" />
       </div>
@@ -172,7 +177,7 @@ const pageShell = "mx-auto w-full max-w-[1400px] space-y-8 px-4 py-8 sm:px-6 lg:
 /** `/dashboard`: stat cards + recent projects. */
 export function DashboardPageSkeleton() {
   return (
-    <div className="px-4 sm:px-6 lg:px-10 py-8 space-y-10 max-w-[1400px] mx-auto w-full" role="status" aria-label="Loading dashboard">
+    <div className="px-4 sm:px-6 lg:px-10 py-8 space-y-10 max-w-[1400px] mx-auto w-full" role="status" aria-busy="true" aria-label="Loading dashboard">
       <StatCardsSkeleton count={2} />
       <div className="space-y-6 pt-4">
         <div className="flex items-center justify-between">
@@ -188,7 +193,7 @@ export function DashboardPageSkeleton() {
 /** `/analytics`: summary cards + chart area. */
 export function AnalyticsPageSkeleton() {
   return (
-    <div className={pageShell} role="status" aria-label="Loading analytics">
+    <div className={pageShell} role="status" aria-busy="true" aria-label="Loading analytics">
       <PageHeaderSkeleton />
       <SummaryCardsSkeleton count={2} />
       <ChartSkeleton />
@@ -199,7 +204,7 @@ export function AnalyticsPageSkeleton() {
 /** `/earnings`: summary cards + earnings table. */
 export function EarningsPageSkeleton() {
   return (
-    <div className={pageShell} role="status" aria-label="Loading earnings">
+    <div className={pageShell} role="status" aria-busy="true" aria-label="Loading earnings">
       <PageHeaderSkeleton />
       <SummaryCardsSkeleton count={2} />
       <TableSkeleton rows={5} columns={4} />
@@ -210,7 +215,7 @@ export function EarningsPageSkeleton() {
 /** `/wallet`: balance card + transaction list. */
 export function WalletPageSkeleton() {
   return (
-    <div className={pageShell} role="status" aria-label="Loading wallet">
+    <div className={pageShell} role="status" aria-busy="true" aria-label="Loading wallet">
       <PageHeaderSkeleton />
       <BalanceCardSkeleton />
       <TransactionListSkeleton rows={5} />

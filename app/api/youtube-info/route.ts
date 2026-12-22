@@ -1,3 +1,11 @@
+// Issue #1599: youtubei.js is ~500 KB and must never reach a client
+// bundle. Route handlers can't be imported from client components by
+// Next.js's own routing design, so this isn't reachable today — but
+// "server-only" fails the build loudly the moment that stops being true
+// (e.g. if a future refactor pulls getYT()/Innertube out into a shared
+// module also imported client-side), instead of silently bloating a
+// client chunk.
+import "server-only";
 import { NextRequest } from "next/server";
 import { apiError, apiJson } from "@/lib/server/apiResponse";
 import { resolveRequestId } from "@/lib/server/requestId";
