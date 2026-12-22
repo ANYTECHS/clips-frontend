@@ -75,6 +75,9 @@ const eslintConfig = [
     // `{ error, message, code? }` envelope.
     files: ["app/api/**/*.ts"],
     rules: {
+      // Issue #1514 — no debug console.log in API routes; console.error/warn
+      // stay allowed for real errors.
+      "no-console": ["error", { allow: ["error", "warn"] }],
       "no-restricted-syntax": [
         "error",
         {

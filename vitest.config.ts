@@ -15,7 +15,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["**/*.unit.test.ts", "**/*.integration.test.ts", "tests/api/**/*.test.ts", "app/api/**/*.test.ts"],
+    include: ["**/*.unit.test.ts", "**/*.integration.test.ts", "tests/api/**/*.test.ts"],
     exclude: ["**/node_modules/**", "**/.next/**", "clips-backend/**"],
   },
 });

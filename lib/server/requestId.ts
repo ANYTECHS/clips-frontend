@@ -1,6 +1,6 @@
 // Issue #1391 — per-request correlation IDs.
 //
-// The middleware (proxy.ts) generates a request ID for every request, forwards
+// The middleware (lib/server/proxy.ts) generates a request ID for every request, forwards
 // it to route handlers via the `x-request-id` request header and echoes it on
 // the response. Route handlers resolve the same ID with `resolveRequestId` so
 // error envelopes, logs and Sentry events can all be correlated.

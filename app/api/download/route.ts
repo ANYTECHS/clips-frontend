@@ -1,7 +1,6 @@
 import { NextRequest } from "next/server";
 import { apiError } from "@/lib/server/apiResponse";
 import { resolveRequestId, withRequestId } from "@/lib/server/requestId";
-import { sanitiseFilename } from "@/lib/download";
 
 export const dynamic = "force-dynamic";
 
@@ -37,9 +36,10 @@ const ALLOWED_HOSTS = [
 
 const MAX_BYTES = 1024 * 1024 * 1024; // 1 GB
 
-// #1572: sanitiseFilename now lives in lib/download.ts, shared with the
-// client-side triggerDownload, so both agree on what's safe instead of
-// each keeping its own copy.
+function sanitiseFilename(raw: string): string {
+  const cleaned = raw.replace(/[^a-zA-Z0-9 ._\-()]/g, "").trim();
+  return cleaned || "clip.mp4";
+}
 
 function isAllowedUrl(raw: string): boolean {
   try {

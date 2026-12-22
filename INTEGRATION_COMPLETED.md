@@ -5,7 +5,7 @@ This project has been fully migrated from a mock-based architecture to a product
 ## ✅ Accomplishments
 
 ### 1. **Production-Grade Authentication**
-- **Edge Protection**: Implemented `proxy.ts` (Next.js 16 convention) to secure all private routes (`/dashboard`, `/projects`, `/onboarding`, etc.) at the edge.
+- **Edge Protection**: Implemented `lib/server/proxy.ts` (moved from the root `proxy.ts`; needs a root `middleware.ts` on Next.js 15 to run) to secure all private routes (`/dashboard`, `/projects`, `/onboarding`, etc.) at the edge.
 - **Session Management**: Refactored `AuthProvider` to use the backend's HTTP-only cookie system. The session is verified via `GET /users/me` on app load.
 \- **OAuth Integration**: Connected the Google Login button in `AuthForm` to the backend's Google OAuth authentication flow.
 

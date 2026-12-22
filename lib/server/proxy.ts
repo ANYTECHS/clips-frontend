@@ -1,3 +1,14 @@
+// Request-ID + route-protection handler (issues #1391, #1520).
+//
+// This file used to live at the repository root as `proxy.ts`, the Next.js 16
+// name for middleware. The project is on Next.js 15, which only runs a root
+// `middleware.ts` exporting `middleware`, so the root `proxy.ts` was never
+// executed. It was moved here to keep the logic without a confusing root file.
+//
+// To activate it, add a root `middleware.ts` that wraps `proxy` and declares
+// its own `config` with the matcher below inline (Next.js reads `config`
+// statically, so it cannot be re-exported), or move it back to the root as
+// `proxy.ts` after upgrading to Next.js 16.
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { REQUEST_ID_HEADER } from '@/lib/requestHeaders';
