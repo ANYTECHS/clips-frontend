@@ -9,6 +9,21 @@ const compat = new FlatCompat({
   baseDirectory: __dirname,
 });
 
+// Issue #1526 — internal modules are imported through the `@/` alias
+// (tsconfig.json `paths`), never with parent-relative paths like
+// `../../lib/foo`. Same-folder `./sibling` imports stay allowed.
+const relativeParentImportPattern = {
+  regex: "^\\.\\./",
+  message: "Use the `@/` alias for internal modules instead of a parent-relative import (e.g. `@/lib/foo`, not `../lib/foo`).",
+};
+
+// Issue #1602 — lucide-react barrel imports pull the full icon library
+// into the bundle. Use deep imports (lucide-react/dist/esm/icons/<icon>).
+const lucideBarrelPattern = {
+  group: ["lucide-react"],
+  message: "Import icons directly from lucide-react/dist/esm/icons/<icon> instead of the lucide-react barrel.",
+};
+
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
@@ -23,17 +38,23 @@ const eslintConfig = [
       ],
       // Issue #1347 — circular imports break tree-shaking; see docs/IMPORT_STANDARDS.md.
       "import/no-cycle": ["error", { ignoreExternal: true }],
-      // Issue #1602 — lucide-react barrel imports pull the full icon library
-      // into the bundle. Use deep imports (lucide-react/dist/esm/icons/<icon>).
       "no-restricted-imports": [
         "error",
         {
-          patterns: [
-            {
-              group: ["lucide-react"],
-              message: "Import icons directly from lucide-react/dist/esm/icons/<icon> instead of the lucide-react barrel.",
-            },
-          ],
+          patterns: [lucideBarrelPattern, relativeParentImportPattern],
+        },
+      ],
+    },
+  },
+  {
+    // clips-backend/ is a separate NestJS project with its own tsconfig and no
+    // `@/` alias, so the frontend's alias rule does not apply there.
+    files: ["clips-backend/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [lucideBarrelPattern],
         },
       ],
     },
@@ -48,7 +69,8 @@ const eslintConfig = [
         {
           patterns: [
             { group: ["@/components/*", "@/app/*"], message: "lib/ must not import from components/ or app/ (see docs/IMPORT_STANDARDS.md)." },
-            { group: ["lucide-react"], message: "Import icons directly from lucide-react/dist/esm/icons/<icon> instead of the lucide-react barrel." },
+            lucideBarrelPattern,
+            relativeParentImportPattern,
           ],
         },
       ],
@@ -63,7 +85,8 @@ const eslintConfig = [
         {
           patterns: [
             { group: ["@/app/*"], message: "components/ must not import from app/ (see docs/IMPORT_STANDARDS.md)." },
-            { group: ["lucide-react"], message: "Import icons directly from lucide-react/dist/esm/icons/<icon> instead of the lucide-react barrel." },
+            lucideBarrelPattern,
+            relativeParentImportPattern,
           ],
         },
       ],

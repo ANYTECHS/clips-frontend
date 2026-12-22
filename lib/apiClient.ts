@@ -34,6 +34,11 @@ export interface ApiRequestConfig {
   _sessionCheck?: boolean;
 }
 
+/**
+ * `T` is the response body type. Callers should pass it explicitly
+ * (`apiClient.get<Clip[]>(...)`); the `any` default exists only so the
+ * existing untyped call sites keep compiling, matching axios's own default.
+ */
 export interface ApiResponse<T = any> {
   data: T;
   status: number;
@@ -43,7 +48,7 @@ export interface ApiResponse<T = any> {
 
 /** Thrown in place of axios's AxiosError; same shape the rest of the app already reads (`err.response.status` etc.). */
 export class ApiClientError extends Error {
-  response?: { data: any; status: number; headers: Record<string, string> };
+  response?: { data: unknown; status: number; headers: Record<string, string> };
   config?: ApiRequestConfig & { url: string; method: string };
   code?: string;
 
@@ -72,20 +77,28 @@ function headersToObject(headers: Headers): Record<string, string> {
   return out;
 }
 
-async function parseResponseBody(res: Response): Promise<any> {
+async function parseResponseBody(res: Response): Promise<unknown> {
   if (res.status === 204 || res.status === 205) return undefined;
   const text = await res.text();
   if (!text) return undefined;
   // Matches axios's default transformResponse: try JSON regardless of the
   // Content-Type header, falling back to the raw text if it doesn't parse.
   try {
-    return JSON.parse(text);
+    return JSON.parse(text) as unknown;
   } catch {
     return text;
   }
 }
 
-async function performRequest<T = any>(
+/** Pulls the backend's `message` (a string, or NestJS's array of validation messages) out of an error body. */
+function getBackendMessage(data: unknown): string | undefined {
+  if (!data || typeof data !== 'object' || !('message' in data)) return undefined;
+  const message: unknown = data.message;
+  const first: unknown = Array.isArray(message) ? (message as unknown[])[0] : message;
+  return first ? String(first) : undefined;
+}
+
+async function performRequest<T>(
   method: string,
   url: string,
   data: unknown,
@@ -132,8 +145,9 @@ async function performRequest<T = any>(
       body,
       credentials: typeof window !== 'undefined' ? 'include' : 'same-origin',
     });
-  } catch (networkErr: any) {
-    const err = new ApiClientError(networkErr?.message || 'Network Error');
+  } catch (networkErr: unknown) {
+    const networkMessage = networkErr instanceof Error ? networkErr.message : undefined;
+    const err = new ApiClientError(networkMessage || 'Network Error');
     err.code = 'ERR_NETWORK';
     err.config = requestConfig;
     throw err;
@@ -143,9 +157,8 @@ async function performRequest<T = any>(
   const responseHeaders = headersToObject(res.headers);
 
   if (!res.ok) {
-    const backendMessage = responseData && typeof responseData === 'object' ? responseData.message : undefined;
     const message =
-      (Array.isArray(backendMessage) ? backendMessage[0] : backendMessage) ||
+      getBackendMessage(responseData) ||
       res.statusText ||
       `Request failed with status code ${res.status}`;
     const err = new ApiClientError(message);
@@ -154,7 +167,7 @@ async function performRequest<T = any>(
     throw err;
   }
 
-  return { data: responseData, status: res.status, headers: responseHeaders, config: requestConfig };
+  return { data: responseData as T, status: res.status, headers: responseHeaders, config: requestConfig };
 }
 
 /**
@@ -164,7 +177,7 @@ async function performRequest<T = any>(
  * anything other than the refresh call itself, wallet auth, or an explicit
  * session-existence check).
  */
-async function requestWithAuthHandling<T = any>(
+async function requestWithAuthHandling<T>(
   method: string,
   url: string,
   data: unknown,
@@ -172,15 +185,16 @@ async function requestWithAuthHandling<T = any>(
 ): Promise<ApiResponse<T>> {
   try {
     return await performRequest<T>(method, url, data, config);
-  } catch (error: any) {
+  } catch (error: unknown) {
     if (typeof window === 'undefined') throw error;
 
-    const requestId: string | undefined = error?.response?.headers?.[REQUEST_ID_HEADER];
-    if (requestId && error?.response?.status >= 500) {
+    const response = error instanceof ApiClientError ? error.response : undefined;
+    const status = response?.status;
+    const requestId: string | undefined = response?.headers[REQUEST_ID_HEADER];
+    if (requestId && status !== undefined && status >= 500) {
       reportError(error, { requestId });
     }
 
-    const status = error?.response?.status;
     if (status !== 401 || config._retry) throw error;
 
     const isWalletAuth = url.includes('/auths/wallet/');

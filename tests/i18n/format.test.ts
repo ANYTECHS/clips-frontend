@@ -5,7 +5,7 @@ import {
   formatXlm,
   formatCurrency,
   SUPPORTED_LOCALES,
-} from "../../lib/i18n";
+} from "@/lib/i18n";
 
 const LOCALES = SUPPORTED_LOCALES as readonly string[];
 type Locale = (typeof SUPPORTED_LOCALES)[number];

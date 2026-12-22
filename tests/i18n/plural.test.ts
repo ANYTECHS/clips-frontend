@@ -6,7 +6,7 @@ import {
   translations,
   interpolate,
   SUPPORTED_LOCALES,
-} from "../../lib/i18n";
+} from "@/lib/i18n";
 
 const COUNTS = [0, 1, 2, 3, 5, 10, 11, 15, 20, 100, 101, 1000];
 

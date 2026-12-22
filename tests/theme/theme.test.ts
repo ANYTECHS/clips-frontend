@@ -35,7 +35,7 @@ afterEach(() => {
 describe("theme memoization", () => {
   it("reads localStorage only once for the initial theme", async () => {
     const { localStorage } = mockBrowser();
-    const { getTheme } = await import("../../lib/theme");
+    const { getTheme } = await import("@/lib/theme");
 
     expect(getTheme()).toBe("dark");
     expect(getTheme()).toBe("dark");
@@ -44,7 +44,7 @@ describe("theme memoization", () => {
 
   it("updates the cached theme when another tab changes storage", async () => {
     const { localStorage, storageListeners } = mockBrowser();
-    const { getTheme } = await import("../../lib/theme");
+    const { getTheme } = await import("@/lib/theme");
 
     expect(getTheme()).toBe("dark");
     storageListeners[0]({

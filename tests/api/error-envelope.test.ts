@@ -7,10 +7,10 @@ import {
   apiError,
   apiJson,
   statusLabel,
-} from "../../lib/server/apiResponse";
-import { getApiErrorMessage, isApiErrorBody } from "../../lib/apiError";
-import { rejectDisallowedOrigin } from "../../lib/server/cors";
-import { REQUEST_ID_HEADER } from "../../lib/requestHeaders";
+} from "@/lib/server/apiResponse";
+import { getApiErrorMessage, isApiErrorBody } from "@/lib/apiError";
+import { rejectDisallowedOrigin } from "@/lib/server/cors";
+import { REQUEST_ID_HEADER } from "@/lib/requestHeaders";
 
 const ROOT = join(__dirname, "..", "..");
 const API_DIR = join(ROOT, "app", "api");

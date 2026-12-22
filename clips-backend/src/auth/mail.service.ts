@@ -106,7 +106,9 @@ export class MailService {
       };
     }
 
-    const link = `${baseUrl}/auth/verify-email?token=${token}`;
+    // Issue #1528 — `/verify-email` is the canonical frontend route; `/auth/verify-email`
+    // and `/auths/verify-email` only 301-redirect to it.
+    const link = `${baseUrl}/verify-email?token=${token}`;
     return {
       text: `Click the link below to verify your email address (expires in 24 hours):\n\n${link}`,
       html: `
