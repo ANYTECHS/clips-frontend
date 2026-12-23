@@ -12,7 +12,7 @@ export default defineConfig({
   test: {
     name: "integration",
     environment: "node",
-    include: ["**/*.integration.test.ts", "tests/api/**/*.test.ts", "app/api/**/*.test.ts"],
+    include: ["**/*.integration.test.ts", "tests/api/**/*.test.ts"],
     exclude: ["**/node_modules/**", "**/.next/**", "clips-backend/**"],
   },
 });

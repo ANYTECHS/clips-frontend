@@ -76,13 +76,6 @@ async function handler(req: NextRequest) {
   const targetUrl = `${baseUrl}${path}${search}`;
   let bodyText: string | null = null;
 
-
-  // Debug: log if cookies are present for auth-related paths
-  if (path.includes('/auths/') || path.includes('/events/') || path.includes('/platforms/')) {
-    const hasCookies = !!cookieHeader;
-    console.log(`[proxy] ${req.method} ${path} - forwarded cookies: ${hasCookies}`);
-  }
-
   let backendRes: Response;
   try {
     // For simple JSON requests, we can read the body to avoid streaming issues
@@ -207,7 +200,6 @@ async function handler(req: NextRequest) {
   // SSE streams: configure headers for real-time delivery
   const isSSE = responseHeaders.get('content-type')?.includes('text/event-stream');
   if (isSSE) {
-    console.log('[proxy] SSE stream detected — configuring for real-time delivery');
     responseHeaders.set('cache-control', 'no-cache');
     responseHeaders.set('x-accel-buffering', 'no');
     responseHeaders.set('connection', 'keep-alive');

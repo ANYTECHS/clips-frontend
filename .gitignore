@@ -30,6 +30,12 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# tool output artefacts (tsc/node/validation dumps). Root-level .txt files are
+# never docs here; intentional .txt files elsewhere (e.g. public/robots.txt)
+# are unaffected.
+*_out.txt
+/*.txt
+
 # env files (can opt-in for committing if needed)
 .env*
 

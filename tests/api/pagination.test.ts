@@ -12,7 +12,7 @@ import {
   paginate,
   parsePaginationParams,
   toPaginatedResponse,
-} from "./pagination";
+} from "@/app/api/pagination";
 
 type Row = { id: number; createdAt: string };
 

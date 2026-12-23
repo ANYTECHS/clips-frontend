@@ -65,18 +65,6 @@ export async function GET(req: NextRequest) {
     "Cache-Control": "no-cache",
   });
   const { requestId, originBlock, headers, cookieHeader } = forwarded;
-  // Issue #1570: EventSource opens this with a plain GET, so it can never
-  // carry the CSRF double-submit header apiClient.ts attaches to
-  // credentialed POST/PUT/DELETE calls — the browser's EventSource API has
-  // no mechanism to set custom request headers at all. The CSRF-relevant
-  // protection here is instead buildForwardHeaders' own
-  // rejectDisallowedOrigin check (the exact same one the main proxy at
-  // app/api/proxy/[...path]/route.ts uses): a cross-site page opening
-  // `new EventSource(".../api/sse/...")` still has the browser attach a
-  // real Origin header for this request, and rejectDisallowedOrigin
-  // rejects any Origin outside ALLOWED_ORIGINS with 403 before the stream
-  // (and the session cookie that would make the subscription "the
-  // victim's") is ever opened.
   if (originBlock) return originBlock;
   const baseUrl = (process.env.API_URL || "https://clipcash-api.onrender.com").replace(/\/+$/, "");
 
@@ -84,8 +72,6 @@ export async function GET(req: NextRequest) {
   const path = req.nextUrl.pathname.replace(/^\/api\/sse/, "");
   const search = req.nextUrl.search;
   const targetUrl = `${baseUrl}${path}${search}`;
-
-  console.log(`[sse-proxy] → GET ${targetUrl}`);
 
   // Forward auth cookies and Authorization header
   const authHeader = req.headers.get("authorization");
@@ -118,8 +104,6 @@ export async function GET(req: NextRequest) {
       }
     );
   }
-
-  console.log(`[sse-proxy] ← backend responded ${backendRes.status}`);
 
   if (!backendRes.ok || !backendRes.body) {
     const errorText = await backendRes.text().catch(() => "");
