@@ -6,9 +6,6 @@ Scripts are grouped by their primary responsibility.
 
 - `npm run validate:translations` runs `build/validate-translations.mjs` and
   checks translation-key parity against `lib/i18n/locales/en.json`.
-- `node scripts/build/_verify-i18n.mjs` runs a standalone translation and
-  formatting verification using Node built-ins. It writes its report to
-  `scripts/build/_verify-result.txt`.
 
 ## Security checks
 
