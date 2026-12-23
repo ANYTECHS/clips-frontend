@@ -40,6 +40,23 @@ same whether or not the email has an account, and the request is counted
 before the user lookup so the limit can't be used to enumerate accounts.
 Exceeding the limit returns `429` with a `Retry-After` header.
 
+## Step-up challenges
+
+Sensitive operations ask the user to re-verify first. The API issues a
+one-time challenge (`StepUpChallengeService`,
+`clips-backend/src/auth/step-up-challenge.service.ts`) to stop replay:
+
+- `POST /auth/step-up/challenge` returns a random token bound to the
+  signed-in user. It expires after **5 minutes**.
+- `POST /auth/step-up/verify` with `{ challenge }` redeems it. The token is
+  deleted on its first redemption, so a second use (or an expired token, or
+  one issued to a different user) is rejected with **401**.
+- Only a SHA-256 hash of the token is stored, in Redis (`stepup:*`), with an
+  in-process fallback when Redis is down.
+
+The frontend keeps the same 5-minute window in `STEP_UP_WINDOW_MS`
+(`lib/stepUpAuth.ts`).
+
 ## Rotating the JWT signing key
 
 Rotate on a schedule (recommended: every 90 days) and **immediately** if the

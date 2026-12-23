@@ -21,6 +21,7 @@ import { DailyEarningsAggregationService } from '../../earnings/daily-earnings-a
 import { LeaderboardService } from '../../earnings/leaderboard.service';
 import { CsrfService } from '../../csrf/csrf.service';
 import { PasswordResetRateLimiterService } from '../../auth/password-reset-rate-limiter.service';
+import { StepUpChallengeService } from '../../auth/step-up-challenge.service';
 import { VideosController } from '../../videos/videos.controller';
 import { WalletsController } from '../../wallets/wallets.controller';
 import { WalletsService } from '../../wallets/wallets.service';
@@ -446,6 +447,7 @@ async function createProviderApp(
             .mockResolvedValue({ allowed: true, retryAfterSeconds: 0 }),
         },
       },
+      { provide: StepUpChallengeService, useValue: {} },
       { provide: ClipsService, useValue: services.clips },
       { provide: ClipPublishService, useValue: {} },
       { provide: EarningsService, useValue: services.earnings },

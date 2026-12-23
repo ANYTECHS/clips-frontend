@@ -101,6 +101,7 @@ describe('AuthController.forgotPassword rate limit', () => {
       {} as any,
       {} as any,
       limiter,
+      {} as any,
     );
     const res = { setHeader: jest.fn() };
     return { controller, authService, res };

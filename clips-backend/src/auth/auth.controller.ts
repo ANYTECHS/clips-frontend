@@ -39,6 +39,7 @@ import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
 import { CsrfService } from '../csrf/csrf.service';
 import { PasswordResetRateLimiterService } from './password-reset-rate-limiter.service';
+import { StepUpChallengeService } from './step-up-challenge.service';
 import { verifyJwtWithRotation } from './jwt-keys';
 
 @ApiTags('auth')
@@ -52,6 +53,7 @@ export class AuthController {
     private readonly deviceFingerprintService: DeviceFingerprintService,
     private readonly csrfService: CsrfService,
     private readonly passwordResetRateLimiter: PasswordResetRateLimiterService,
+    private readonly stepUpChallengeService: StepUpChallengeService,
   ) {}
 
   @Get('csrf')
@@ -616,5 +618,39 @@ export class AuthController {
     const userId = Number(req.user?.id ?? req.headers['x-user-id']);
     await this.authService.disableMfa(userId);
     return { enabled: false };
+  }
+
+  @Post('step-up/challenge')
+  @ApiBearerAuth('access-token')
+  @ApiOperation({
+    summary: 'Issue a step-up challenge',
+    description:
+      'Issues a single-use challenge for a sensitive operation. It expires after 5 minutes.',
+  })
+  @ApiResponse({ status: 200, description: 'Challenge issued' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @HttpCode(HttpStatus.OK)
+  async issueStepUpChallenge(@Req() req: any) {
+    const userId = Number(req.user?.id ?? req.headers['x-user-id']);
+    if (!Number.isFinite(userId)) throw new UnauthorizedException();
+    return this.stepUpChallengeService.issue(userId);
+  }
+
+  @Post('step-up/verify')
+  @ApiBearerAuth('access-token')
+  @ApiOperation({
+    summary: 'Redeem a step-up challenge',
+    description:
+      'Redeems a step-up challenge. Each challenge can be redeemed once; re-use returns 401.',
+  })
+  @ApiBody({ schema: { properties: { challenge: { type: 'string' } } } })
+  @ApiResponse({ status: 200, description: 'Challenge accepted' })
+  @ApiResponse({ status: 401, description: 'Challenge unknown, expired or already used' })
+  @HttpCode(HttpStatus.OK)
+  async verifyStepUpChallenge(@Req() req: any, @Body('challenge') challenge: string) {
+    const userId = Number(req.user?.id ?? req.headers['x-user-id']);
+    if (!Number.isFinite(userId)) throw new UnauthorizedException();
+    await this.stepUpChallengeService.consume(userId, challenge);
+    return { verified: true, verifiedAt: new Date().toISOString() };
   }
 }
