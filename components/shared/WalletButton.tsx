@@ -44,6 +44,12 @@ export default function WalletButton({
   const { user, setUser } = useAuth();
   const { toast } = useToast();
   const [linking, setLinking] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
+
+  const announceConnected = () => {
+    setAnnouncement("Wallet connected");
+    setTimeout(() => setAnnouncement(""), 2000);
+  };
 
   const handleConnect = async () => {
     // Step 1 — open Freighter/wallet modal
@@ -55,6 +61,7 @@ export default function WalletButton({
     } catch {
       return;
     }
+    announceConnected();
 
     if (user) {
       setLinking(true);
@@ -143,8 +150,37 @@ export default function WalletButton({
   const busy = isConnecting || linking;
   const labelClass = compact ? "hidden" : responsiveCompact ? "hidden sm:inline" : "";
 
+  // Shared across both return branches so it stays mounted through the
+  // disconnected -> connected re-render, letting screen readers hear it.
+  const liveRegion = (
+    <span className="sr-only" aria-live="polite">
+      {announcement}
+    </span>
+  );
+
   if (address) {
     return (
+      <>
+        {liveRegion}
+        <button
+          type="button"
+          onClick={handleDisconnect}
+          title={address}
+          className={
+            className ??
+            "flex items-center justify-center gap-2 px-4 py-3 rounded-[14px] bg-[#B6FF4A]/12 border border-[#B6FF4A]/30 text-[#B6FF4A] hover:bg-[#B6FF4A]/20 transition-all font-bold text-sm shadow-sm"
+          }
+        >
+          <Wallet className={iconClassName ?? "w-4 h-4 shrink-0"} />
+          <span className={`${labelClass} tabular-nums`}>{connectedLabel ?? truncate(address)}</span>
+        </button>
+      </>
+    );
+  }
+
+  return (
+    <>
+      {liveRegion}
       <button
         type="button"
         onClick={handleDisconnect}
@@ -152,7 +188,7 @@ export default function WalletButton({
         aria-label={`Disconnect wallet ${connectedLabel ?? truncate(address)}`}
         className={
           className ??
-          "flex items-center justify-center gap-2 px-4 py-3 rounded-[14px] bg-[#B6FF4A]/12 border border-[#B6FF4A]/30 text-[#B6FF4A] hover:bg-[#B6FF4A]/20 transition-all font-bold text-sm shadow-sm"
+          "flex items-center justify-center gap-2 px-5 py-3 rounded-[14px] bg-[#06351C] border border-[#0e4d2a] text-[#F4F7EF] hover:border-[#39FF14]/40 hover:bg-[#084223] transition-all font-bold text-sm disabled:opacity-60 shadow-sm"
         }
       >
         <Wallet className={iconClassName ?? "w-4 h-4 shrink-0"} aria-hidden="true" />
