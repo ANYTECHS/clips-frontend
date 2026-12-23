@@ -74,6 +74,22 @@ const eslintConfig = [
           ],
         },
       ],
+      // Issue #1536 — module-scope functions in lib/ are named `function`
+      // declarations (see CONTRIBUTING.md). `func-style` bans function
+      // expressions assigned to variables; arrow functions stay allowed for
+      // nested callbacks and closures, but not at module scope.
+      "func-style": ["error", "declaration", { allowArrowFunctions: true }],
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "Program > VariableDeclaration > VariableDeclarator > ArrowFunctionExpression.init",
+          message: "Use a named `function` declaration for module-scope functions in lib/ (see CONTRIBUTING.md).",
+        },
+        {
+          selector: "Program > ExportNamedDeclaration > VariableDeclaration > VariableDeclarator > ArrowFunctionExpression.init",
+          message: "Use `export function name()` instead of an exported arrow function in lib/ (see CONTRIBUTING.md).",
+        },
+      ],
     },
   },
   {
