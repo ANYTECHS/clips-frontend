@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Providers } from "@/components/providers/Providers";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
+import { DEFAULT_LOCALE, getLocaleDir } from "@/lib/i18n";
 
 const SITE_TITLE = "enclips - AI Clipping";
 const SITE_DESCRIPTION = "Turn 1 long video into 100+ viral clips. Preview, pick, post & mint.";
@@ -66,8 +67,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // The server renders the default locale; I18nProvider then syncs
+  // <html lang/dir> to the user's active locale on the client.
+  const locale = DEFAULT_LOCALE;
   return (
-    <html lang="en" dir="ltr" suppressHydrationWarning>
+    <html lang={locale} dir={getLocaleDir(locale)} suppressHydrationWarning>
       <body className="font-sans antialiased" suppressHydrationWarning>
         <ServiceWorkerRegistration />
         <a

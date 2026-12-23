@@ -6,6 +6,20 @@ on:
     types: [closed]
 
 jobs:
+  # Issue #1523 — @typescript-eslint/no-unused-vars is an error, so this job
+  # fails on any new unused import.
+  lint:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
   unit:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
