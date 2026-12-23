@@ -67,6 +67,16 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    // Issue #1528 — `/verify-email` is the single canonical e-mail
+    // verification page. The legacy `/auth/verify-email` and
+    // `/auths/verify-email` paths permanently redirect to it; the query string
+    // (`email`, `otp`/`token`) is carried over automatically.
+    return [
+      { source: "/auth/verify-email", destination: "/verify-email", statusCode: 301 },
+      { source: "/auths/verify-email", destination: "/verify-email", statusCode: 301 },
+    ];
+  },
   async rewrites() {
     const apiBase = (process.env.API_URL || 'https://clipcash-api.onrender.com').replace(/\/+$/, '');
     return [

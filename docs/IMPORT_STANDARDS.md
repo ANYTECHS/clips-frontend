@@ -40,6 +40,18 @@ go one way:
   `agent-marketplace/` and `ai-projects/`) is fine. If two features end up
   needing each other, move the shared piece into `components/shared/`.
 
+## Import paths: the `@/` alias
+
+Issue: #1526
+
+Internal modules are imported through the `@/` alias, which `tsconfig.json`
+maps to the repository root (`"@/*": ["./*"]`), so it covers `app/`,
+`components/`, `lib/`, `types/`, `tests/` and every other source folder.
+
+- Use `@/lib/apiClient`, never `../apiClient` or `../../lib/apiClient`.
+- Same-folder imports (`./sibling`) are fine, e.g. inside a self-contained
+  module such as `lib/i18n/`.
+
 ## Barrel files (`index.ts`)
 
 - **Don't add new barrel files** under `app/`, `components/` or `lib/`. Import
@@ -68,7 +80,8 @@ When two modules need each other:
 ## Enforcement
 
 - ESLint (`eslint.config.mjs`) runs `import/no-cycle` across the project and
-  `no-restricted-imports` to enforce the layer table above.
+  `no-restricted-imports` to enforce the layer table above and to reject
+  parent-relative (`../`) imports in favour of the `@/` alias.
 - To audit manually:
 
   ```bash

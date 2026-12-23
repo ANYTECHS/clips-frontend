@@ -7,7 +7,7 @@
 //
 import "server-only";
 
-import { REQUEST_ID_HEADER } from "../requestHeaders";
+import { REQUEST_ID_HEADER } from "@/lib/requestHeaders";
 
 // Accept upstream IDs (load balancers, the backend, retries) only when they
 // look like an opaque token — never reflect arbitrary header content.

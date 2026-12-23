@@ -16,8 +16,8 @@ import "server-only";
 // when a request ID is supplied, and 5xx errors are reported to Sentry tagged
 // with that ID.
 
-import { reportError } from "../errorReporting";
-import { REQUEST_ID_HEADER } from "../requestHeaders";
+import { reportError } from "@/lib/errorReporting";
+import { REQUEST_ID_HEADER } from "@/lib/requestHeaders";
 
 export interface ApiErrorBody {
   error: string;
