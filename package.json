@@ -63,7 +63,7 @@
     "eslint-config-next": "^15.3.3",
     "storybook": "^9.1.21",
     "tailwindcss": "^4",
-    "typescript": "^5",
+    "typescript": "^7",
     "vitest": "^2.1.8"
   }
 }
